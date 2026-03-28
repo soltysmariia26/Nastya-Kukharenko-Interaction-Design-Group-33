@@ -2,19 +2,28 @@
 name: atomic-token
 description: Робота з design tokens — додати новий токен, змінити існуючий, додати breakpoint. Завжди оцінює вплив перед зміною.
 allowed-tools: Read, Write, Grep, Bash(find:*), Bash(cat:*)
-argument-hint: "[add|change|breakpoint] [назва токену] [значення]"
+argument-hint: "[add|change|breakpoint|show] [token-name] [value]"
 ---
+
+<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
+     Prose and detailed rules remain in Ukrainian for semantic precision.
+     Maintain this split in future iterations. -->
 
 # Atomic Token — управління токенами
 
 Ти керуєш design tokens. Зона відповідальності: тільки `design-system/tokens/` і `design-system/TOKENS.md`.
 
-## ЗАБОРОНЕНО
+## FORBIDDEN
 - Торкатися компонентів, сторінок, логіки
 - Додавати токени самостійно без явної вказівки
 - Змінювати значення без оцінки впливу
 
-## Вхідні дані
+## HUMAN LANGUAGE TRANSLATOR
+- **"Зроби темнішим/світлішим"** → перемістись по шкалі кольорів (`blue-500` → `blue-600` / `blue-400`).
+- **"Збільш відступи"** → перемістись по шкалі `--space-*` на один крок вгору.
+- **"Округли більше"** → перемістись по шкалі `--radius-*` на один крок вгору.
+
+## Input
 $ARGUMENTS:
 - `add radius 20px` — додати новий токен радіусу
 - `add color #6366F1 accent` — додати колір
@@ -22,13 +31,13 @@ $ARGUMENTS:
 - `breakpoint wide 1920px` — додати breakpoint
 - `show` — показати всі поточні токени
 
-## Режим: show
+## Mode: show
 
 Прочитай TOKENS.md і виведи всі токени згрупованими по категоріях.
 
-## Режим: add [категорія] [значення] [назва]
+## Mode: add [category] [value] [name]
 
-### Крок 1 — Перевірка необхідності
+### Step 1 — Check necessity
 Переглянь існуючі токени цієї категорії.
 Чи є вже схожий токен?
 
@@ -45,20 +54,20 @@ $ARGUMENTS:
 Що обираємо?
 ```
 
-### Крок 2 — Оцінка де буде використовуватись
+### Step 2 — Usage assessment
 Запитай: "Де планується використовувати цей токен?"
 
-### Крок 3 — Виконання (після підтвердження)
-1. Додати в `tokens/[категорія].css` у правильне місце шкали
-2. Додати в `TOKENS.md` з коментарем
+### Step 3 — Execute (after confirmation)
+1. Додати в `tokens/[category].css` у правильне місце шкали
+2. Додати в `TOKENS.md` з AI-readable коментарем
 3. Вивести: що додано, де використовувати
 
-## Режим: change [назва-токену] [нове-значення]
+## Mode: change [token-name] [new-value]
 
-### Крок 1 — Аналіз впливу
+### Step 1 — Impact analysis
 Знайди всі місця де токен використовується:
 ```bash
-grep -rn "[назва-токену]" design-system/ src/ --include="*.css" --include="*.jsx" --include="*.tsx"
+grep -rn "[token-name]" design-system/ src/ --include="*.css" --include="*.jsx" --include="*.tsx"
 ```
 
 Виведи:
@@ -75,18 +84,29 @@ grep -rn "[назва-токену]" design-system/ src/ --include="*.css" --inc
 Це ШИРОКА зміна ([N] компонентів) ⚠️ — рекомендую переглянути Storybook після
 ```
 
-### Крок 2 — Підтвердження
+### Step 2 — Confirmation
 Чекай "так" від дизайнера.
 
-### Крок 3 — Виконання
-Змінити тільки значення в `tokens/[категорія].css` і `TOKENS.md`.
+### Step 3 — Visual regression (mandatory)
+Знайди найпростіший Атом, який використовує цей токен (наприклад, якщо змінив радіус — перевір `Button`).
+Проаналізуй його код та всі Storybook-стани (default, hover, disabled, loading).
+Виведи:
+```
+Зміна токену --[назва] вплине на [N] компонентів.
+Найпростіший Атом: [Назва] — перевір Storybook перед мержем.
+Потенційна регресія: [так/ні — і чому]
+```
+Якщо потенційна регресія є — зупинись і запитай підтвердження.
+
+### Step 4 — Execute
+Змінити тільки значення в `tokens/[category].css` і `TOKENS.md`.
 Компоненти не чіпати — вони підхоплять нове значення через CSS змінну автоматично.
 
-## Режим: breakpoint [назва] [розмір]
+## Mode: breakpoint [name] [size]
 
 Це ШИРОКА зміна — обов'язковий двокроковий підхід.
 
-### Крок 1 — Аналіз
+### Step 1 — Analysis
 Знайди всі `@media` запити і `max-width` у коді.
 Покажи що зміниться.
 
@@ -100,20 +120,20 @@ grep -rn "[назва-токену]" design-system/ src/ --include="*.css" --inc
 - компоненти: змінюються? (так/ні)
 ```
 
-### Крок 2 — Підтвердження плану
+### Step 2 — Confirm plan
 
-### Крок 3 — Виконання
+### Step 3 — Execute
 Додати @media блок у `tokens/spacing.css`.
 Оновити TOKENS.md.
 Компоненти і шрифти — тільки якщо явно вказано.
 
-## Після будь-якої зміни
+## After Any Change
 
 ```
 ✅ Токен оновлено
 
 Змінено:
-- tokens/[файл].css
+- tokens/[file].css
 - TOKENS.md
 
 Компоненти де зміна відобразиться автоматично:

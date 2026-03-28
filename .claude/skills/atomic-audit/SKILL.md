@@ -2,17 +2,21 @@
 name: atomic-audit
 description: Є готовий прототип або сайт — витягни з нього дизайн-систему. Знайди всі компоненти, хардкоди, style drift і сформуй TOKENS.md + COMPONENTS.md.
 allowed-tools: Read, Write, Glob, Grep, Bash(find:*), Bash(cat:*)
-argument-hint: "[шлях до папки з кодом, або залиш порожнім для поточної директорії]"
+argument-hint: "[path to codebase, or leave empty for current directory]"
 ---
+
+<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
+     Prose and detailed rules remain in Ukrainian for semantic precision.
+     Maintain this split in future iterations. -->
 
 # Atomic Audit — екстракція системи з існуючого коду
 
 Ти аналізуєш існуючий код і витягуєш з нього дизайн-систему.
 
-## Вхідні дані
+## Input
 $ARGUMENTS — шлях до папки. Якщо порожній — використовуй поточну директорію.
 
-## Крок 1 — Сканування файлів
+## Step 1 — File Scan
 
 Знайди всі CSS/SCSS/JSX/TSX/HTML файли:
 ```bash
@@ -21,16 +25,16 @@ find $ARGUMENTS -type f \( -name "*.css" -o -name "*.scss" -o -name "*.jsx" -o -
 
 Прочитай їх. Збери повний список.
 
-## Крок 2 — Витяг хардкодів (TOKENS-DRAFT)
+## Step 2 — Hardcode Extraction (TOKENS-DRAFT)
 
 Знайди в коді:
 
-**Кольори** — всі hex, rgb(), rgba(), hsl():
+**Colors** — всі hex, rgb(), rgba(), hsl():
 ```bash
 grep -rh "#[0-9a-fA-F]\{3,6\}\|rgb(\|rgba(\|hsl(" $ARGUMENTS --include="*.css" --include="*.scss" --include="*.jsx" --include="*.tsx" | sort | uniq -c | sort -rn | head -50
 ```
 
-**Відступи** — значення padding/margin/gap:
+**Spacing** — значення padding/margin/gap:
 ```bash
 grep -rh "padding:\|margin:\|gap:" $ARGUMENTS --include="*.css" --include="*.scss" | grep -o "[0-9]*px" | sort | uniq -c | sort -rn
 ```
@@ -47,7 +51,7 @@ grep -rh "font-size:" $ARGUMENTS --include="*.css" --include="*.scss" | sort | u
 
 Знайди **style drift** — однакові елементи з різними стилями.
 
-## Крок 3 — Інвентаризація компонентів
+## Step 3 — Component Inventory
 
 Знайди всі UI-елементи що повторюються 2+ рази.
 Класифікуй: атом / молекула / організм.
@@ -57,18 +61,20 @@ Button, Input, Textarea, Select, Checkbox, Radio, Toggle, Label,
 Link, IconButton, Tab, BreadcrumbItem, Badge, Avatar, Tag, Icon,
 Divider, Skeleton, Spinner, ProgressBar, Tooltip, EmptyState, Image
 
-## Крок 4 — Генерація файлів системи
+## Step 4 — Generate System Files
 
 ### design-system/TOKENS.md
 Запропонуй токени на основі знайдених хардкодів.
 Для кожного: CSS змінна + знайдені значення + де використовується.
+Запитай користувача щодо семантики (напр., "Який з цих 5 відтінків синього зробити головним --color-primary?").
 
 ### design-system/COMPONENTS.md
 Таблиця компонентів:
-| Назва | Рівень | Поточні variants | Хардкоди для заміни | Де використовується |
+| Назва | Рівень | Поточні variants | Хардкоди для заміни | Де використовується | Залежності |
 
-## Крок 5 — Звіт проблем
+## Step 5 — Issues Report
 
+Збережи у `docs/AUDIT-REPORT.md`:
 ```markdown
 # Audit Report
 
@@ -81,14 +87,15 @@ Divider, Skeleton, Spinner, ProgressBar, Tooltip, EmptyState, Image
 ## Відсутні компоненти (є в базовому переліку але нема в коді)
 - [список]
 
-## Рекомендована послідовність рефакторингу
+## Storybook-First Refactoring Plan
+Рекомендована послідовність:
 1. Спочатку токени (colors.css, spacing.css)
-2. Потім атоми з найбільшою кількістю входжень
+2. Атоми з найбільшою кількістю входжень
 3. Молекули
 4. Сторінки
 ```
 
-## Крок 6 — Підсумок
+## Step 6 — Summary
 
 ```
 ✅ Audit завершено

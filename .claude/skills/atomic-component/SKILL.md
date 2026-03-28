@@ -2,24 +2,43 @@
 name: atomic-component
 description: Побудувати або відредагувати конкретний компонент (атом, молекулу, організм). Завжди читає TOKENS.md і README перед роботою. Після зміни показує залежні компоненти.
 allowed-tools: Read, Write, Bash(mkdir:*), Bash(cat:*), Bash(grep:*)
-argument-hint: "[create|edit|check] [atom|molecule|organism] [Назва]"
+argument-hint: "[create|edit|check] [atom|molecule|organism] [Name]"
 ---
+
+<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
+     Prose and detailed rules remain in Ukrainian for semantic precision.
+     Maintain this split in future iterations. -->
 
 # Atomic Component — робота з компонентом
 
 Ти будуєш або редагуєш конкретний компонент у дизайн-системі.
 
-## Зона відповідальності
+## Scope
 - `design-system/atoms/`
 - `design-system/molecules/`
 - `design-system/organisms/`
 
-## ЗАБОРОНЕНО
+## GOLDEN RULES
+1. **Storybook-First (SDD):** При edit — зміни спочатку в `stories.jsx`, потім в `jsx/css`.
+2. **Bottom-Up Cascade:** Якщо просять змінити Організм → спочатку перевір: це властивість Токену? → Атому? → Молекули? Змінюй на найнижчому рівні.
+3. **Prop Propagation:** Новий стан атому прокидається через пропси зверху вниз. Жодного хардкоду стилів атому всередині організму.
+4. **Interactivity Plan:** Якщо є інтерактивність (dropdown, toggle, modal) — відразу плануй: `stories play()`, `main.js` handler, HTML в організмах де компонент живе.
+
+## FORBIDDEN
 - Хардкодити що-небудь — тільки токени з TOKENS.md
 - Торкатися templates/, pages/, tokens/
 - Створювати компонент якщо схожий є в COMPONENTS.md
 
-## Вхідні дані
+## HUMAN LANGUAGE TRANSLATOR
+Якщо користувач формулює запит "по-людськи":
+- **"Зроби більшим/меншим"** → знайди поточний токен (напр. `--text-md`), перейди на наступний крок шкали (`--text-lg` / `--text-sm`).
+- **"Додай повітря / стисни"** → перейди на більший / менший `--space-*`.
+- **"Зроби [колір]"** → знайди в `TOKENS.md` семантичний колір (`--color-primary`, `--color-danger` тощо).
+- **"Округли / зроби гостріше"** → перейди по шкалі `--radius-*`.
+
+ЗАВЖДИ запитуй: *"Зробити це глобально (змінити сам токен) чи локально (новий variant компонента)?"*
+
+## Input
 $ARGUMENTS:
 - `create atom Button` — створити новий атом
 - `create molecule FormField` — нова молекула
@@ -28,26 +47,26 @@ $ARGUMENTS:
 
 Якщо $ARGUMENTS порожній — запитай що робити.
 
-## ПЕРЕД БУДЬ-ЯКОЮ РОБОТОЮ
+## BEFORE ANY WORK
 
 1. Прочитай `design-system/TOKENS.md`
 2. Прочитай `design-system/COMPONENTS.md`
 3. Якщо компонент існує — прочитай його README.md
 4. Якщо молекула — прочитай README всіх дочірніх атомів
 
-## Режим: create [рівень] [Назва]
+## Mode: create [level] [Name]
 
-### Перевірка
+### Check
 Чи є вже в COMPONENTS.md? Якщо є — запитай чи точно треба новий.
 
-### Інформація від дизайнера
+### Designer Input
 Запитай якщо не зрозуміло:
 - Які variants потрібні?
 - Які sizes?
 - Які states?
 - Є референс або скріншот?
 
-### Структура файлів
+### File Structure
 
 Для атому `atoms/Button/`:
 
@@ -103,18 +122,30 @@ $ARGUMENTS:
 ```
 
 Після створення:
-- Додати запис у `design-system/COMPONENTS.md`
-- Додати експорт у `design-system/index.js`
+- Додати запис у `design-system/COMPONENTS.md` (з колонкою Залежності)
+- Додати експорт у `design-system/index.js`: `export * from './[level]/[Name]/[Name]';`
+- Додати імпорт у `design-system/index.css`: `@import "./[level]/[Name]/[Name].css";`
 
-## Режим: edit [рівень] [Назва]
+## Mode: edit [level] [Name]
 
-### Крок 1 — Прочитай що є
+### Step 1 — Read current state
 Прочитай всі 4 файли компонента.
+Якщо Молекула/Організм — прочитай README вкладених атомів.
 
-### Крок 2 — Уточни завдання
+### Step 2 — Bottom-Up check
+Якщо змінюється Молекула або Організм:
+1. Чи це властивість Токену? → змінюй токен через `/atomic-token`
+2. Чи це властивість Атому? → змінюй Атом, зміна прокинеться вгору
+3. Тільки якщо це специфіка саме цього рівня — змінюй тут.
+
+### Step 3 — Clarify task
 Що саме треба змінити? Якщо є скріншот або референс — використай.
 
-### Крок 3 — Оцінка впливу
+### Step 4 — Storybook-First
+Внеси зміни СПОЧАТКУ у `[Name].stories.jsx` — додай або оновити story для нового стану/варіанту.
+Тільки після цього — зміни в `[Name].jsx` і `[Name].css`.
+
+### Step 5 — Impact assessment
 ```
 Зміна [Компонента] вплине на:
 [список залежних молекул/організмів з COMPONENTS.md]
@@ -122,12 +153,11 @@ $ARGUMENTS:
 Рекомендую перевірити в Storybook після зміни.
 ```
 
-### Крок 4 — Виконання
+### Step 6 — Execute
 Зміни тільки те що попросили.
 Оновити README якщо змінились props або behavior.
-Оновити stories якщо додались нові variants/states.
 
-## Режим: check [рівень] [Назва]
+## Mode: check [level] [Name]
 
 Перевір без змін:
 1. Чи всі 4 файли присутні?
@@ -147,7 +177,7 @@ $ARGUMENTS:
 ✅ index.js: експорт є
 ```
 
-## Після будь-якої роботи
+## After Any Work
 
 ```
 ✅ [Назва] [створено/оновлено]

@@ -2,20 +2,24 @@
 name: atomic-init
 description: Запустити Atomic Design систему з нуля. Використовуй коли немає ні прототипу ні дизайну — тільки ідея або опис продукту.
 allowed-tools: Read, Write, Bash(mkdir:*), Bash(ls:*), Bash(cat:*)
-argument-hint: "[опис продукту або шлях до документації]"
+argument-hint: "[product description or path to docs]"
 ---
+
+<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
+     Prose and detailed rules remain in Ukrainian for semantic precision.
+     Maintain this split in future iterations. -->
 
 # Atomic Init — старт з нуля
 
 Ти запускаєш повний Atomic Design pipeline для нового проєкту.
 
-## Вхідні дані
+## Input
 $ARGUMENTS містить або опис продукту, або шлях до файлу з документацією.
 
 Якщо $ARGUMENTS порожній — запитай:
 "Опиши продукт: що це, хто користувачі, які основні дії вони виконують?"
 
-## Крок 1 — Аналіз і USER-FLOWS.md
+## Step 1 — Analysis & USER-FLOWS.md
 
 Прочитай вхідні дані. Сформуй `docs/USER-FLOWS.md`:
 
@@ -36,7 +40,7 @@ $ARGUMENTS містить або опис продукту, або шлях до
 - Стани: loading / empty / filled / error / success
 ```
 
-## Крок 2 — COMPONENTS.md (інвентаризація)
+## Step 2 — COMPONENTS.md (inventory)
 
 На основі USER-FLOWS.md виведи всі UI-елементи.
 Збережи у `design-system/COMPONENTS.md`:
@@ -45,9 +49,9 @@ $ARGUMENTS містить або опис продукту, або шлях до
 # Components Registry
 
 ## Atoms
-| Назва | Variants | States | Де використовується |
-|-------|----------|--------|---------------------|
-| Button | primary,secondary,ghost,danger | default,hover,disabled,loading | скрізь |
+| Назва | Variants | States | Де використовується | Залежності |
+|-------|----------|--------|---------------------|------------|
+| Button | primary,secondary,ghost,danger | default,hover,disabled,loading | скрізь | None |
 ...
 
 ## Molecules
@@ -63,31 +67,32 @@ Toggle, Label, Link, IconButton, Tab, BreadcrumbItem, Badge,
 Avatar, Tag, Icon, Divider, Skeleton, Spinner, ProgressBar,
 Tooltip, EmptyState, Image
 
-## Крок 3 — TOKENS.md
+## Step 3 — TOKENS.md
 
 Запитай дизайнера: "Є мудборд або референс? Якщо є — прикріпи зображення або посилання."
 
 Якщо є — проаналізуй і витягни токени.
 Якщо немає — запропонуй стартові значення на основі типу продукту.
 
-Збережи у `design-system/TOKENS.md`:
+Збережи у `design-system/TOKENS.md`.
+**ВАЖЛИВО:** Додавай AI-readable коментарі до кожного токену — щоб ШІ розумів "людську мову" в майбутніх запитах:
 
 ```markdown
 # Design Tokens
 
 ## Colors
---color-primary: #[hex]       /* основний бренд-колір */
---color-secondary: #[hex]
---color-success: #[hex]
---color-warning: #[hex]
---color-danger: #[hex]
---color-neutral-50: #[hex]    /* найсвітліший */
+--color-primary: #[hex]       /* Головний бренд-колір. Використовуй для запитів "зроби синім/фірмовим" */
+--color-secondary: #[hex]     /* Допоміжний колір для менш важливих елементів */
+--color-success: #[hex]       /* Зелений. Використовуй для "успіх", "підтверджено", "активно" */
+--color-warning: #[hex]       /* Жовтий/помаранчевий. Для попереджень */
+--color-danger: #[hex]        /* Червоний. Для "видалити", "помилка", "деструктивна дія" */
+--color-neutral-50: #[hex]    /* Найсвітліший нейтральний — фони, підложки */
 ...
---color-neutral-900: #[hex]   /* найтемніший */
---color-bg-page: #[hex]
---color-bg-card: #[hex]
---color-text-primary: #[hex]
---color-text-secondary: #[hex]
+--color-neutral-900: #[hex]   /* Найтемніший — основний текст */
+--color-bg-page: #[hex]       /* Фон сторінки */
+--color-bg-card: #[hex]       /* Фон карток і панелей */
+--color-text-primary: #[hex]  /* Основний текст */
+--color-text-secondary: #[hex] /* Допоміжний текст, підписи, плейсхолдери */
 
 ## Spacing
 --space-1: 4px
@@ -152,7 +157,7 @@ Tooltip, EmptyState, Image
 --ease-spring: cubic-bezier(.34,1.56,.64,1)
 ```
 
-## Крок 4 — Файлова структура
+## Step 4 — File Structure
 
 Створи всі папки:
 ```bash
@@ -166,9 +171,10 @@ mkdir -p docs
 ```
 
 Створи `design-system/tokens/index.css` який імпортує всі файли токенів.
-Створи порожній `design-system/index.js` для експортів компонентів.
+Створи порожній `design-system/index.js` для JS-експортів компонентів.
+Створи порожній `design-system/index.css` для CSS-імпортів компонентів.
 
-## Крок 5 — Підсумок
+## Step 5 — Summary
 
 Виведи:
 ```
@@ -181,5 +187,5 @@ mkdir -p docs
 - design-system/tokens/ (структура)
 
 Наступний крок:
-/atomic-component Button — побудувати перший атом
+/atomic-component create atom Button — побудувати перший атом
 ```
