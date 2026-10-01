@@ -1,27 +1,30 @@
 # Atomic Design System — Project Rules
 
-## Доступні команди
-- `/atomic-init` — запустити з нуля (нема нічого)
-- `/atomic-audit` — є прототип, треба витягнути систему
-- `/atomic-refactor` — є живий сайт, рефакторинг під систему
-- `/atomic-token` — робота тільки з токенами (додати, змінити)
-- `/atomic-component` — робота з конкретним компонентом
+## Commands
 
-## Правила які діють ЗАВЖДИ
+- /atomic-init — start a system from scratch
+- /atomic-audit — extract a system from a prototype
+- /atomic-refactor — migrate a live site to the system
+- /atomic-token — add or change tokens
+- /atomic-component — build or edit a component
 
-### Заборонено
-- Хардкодити кольори, відступи, шрифти — тільки CSS змінні з tokens/
-- Створювати компонент якщо схожий вже є в COMPONENTS.md
-- Редагувати файли за межами вказаної папки
-- Додавати токени без явної вказівки дизайнера
-- Вигадувати значення (padding: 13px, radius: 7px)
+## Always follow
 
-### При відсутньому токені
-НЕ вигадувати. Написати:
-"Потрібен токен для [що]. Є: [--token-a: Xpx] і [--token-b: Ypx]. Який використати?"
+### Do not
 
-### Структура проєкту
-```
+- Hardcode colors, spacing, or fonts; use CSS variables from tokens/.
+- Create a component already listed in COMPONENTS.md.
+- Edit files outside the requested scope.
+- Add tokens without explicit design direction.
+- Invent values such as 13px padding or a 7px radius.
+
+### If a token is missing
+
+Do not invent one. Ask: “Which token should I use for [property]? Available: [--token-a: Xpx], [--token-b: Ypx].”
+
+### Project structure
+
+~~~text
 design-system/
 ├── TOKENS.md
 ├── COMPONENTS.md
@@ -39,10 +42,11 @@ design-system/
 ├── templates/
 ├── pages/
 └── index.js
-```
+~~~
 
-### При створенні компонента — завжди 4 файли
-1. `ComponentName.jsx`
-2. `ComponentName.css` (тільки токени)
-3. `ComponentName.stories.jsx`
-4. `README.md` (props, стани, обмеження, залежності)
+### Create four files per component
+
+1. ComponentName.jsx
+2. ComponentName.css — tokens only
+3. ComponentName.stories.jsx
+4. README.md — props, states, limits, and dependencies

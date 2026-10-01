@@ -1,57 +1,33 @@
-# Design System Guide: Спілкування з ШІ (Gemini CLI)
+# Design System Guide: Working with Gemini CLI
 
-Ця система налаштована на підтримку людської мови, але вона автоматично перекладає її в системні токени та компоненти.
+Use natural language; map requests to existing design tokens and components.
 
-## 1. Як формулювати запити (Natural Language)
+## 1. Natural-language requests
 
-Ви можете говорити з ШІ простою мовою. Система підтримає це через шкали токенів:
+| Request | Action |
+| --- | --- |
+| “Make the heading larger” | Move from the current type token, such as --text-md, to the next size, such as --text-lg. |
+| “Add space inside the card” | Move up the spacing scale, such as --space-2 to --space-4. |
+| “Make it blue” | Use the semantic brand token, such as --color-primary. |
+| “Make the corners rounder” | Move one step up the radius scale in TOKENS.md. |
 
-| Команда | Що зробить ШІ |
-| :--- | :--- |
-| "Зроби заголовок більшим" | ШІ знайде поточний токен (напр. `--text-md`) і перейде на `--text-lg`. |
-| "Більше повітря в картці" | ШІ збільшить крок токенів відступів (напр. з `--space-2` на `--space-4`). |
-| "Зроби синім" | ШІ знайде системний токен брендового синього (`--color-primary`). |
-| "Зроби закругленіше" | ШІ змінить токен радіусу на наступний за розміром у `TOKENS.md`. |
+## 2. Global or local changes
 
----
+Ask whether the change should be global or local.
 
-## 2. Глобальні vs Локальні зміни (Критично!)
+- Global: change a token. For example, changing --color-primary affects every component that uses it.
+- Local: add a component variant. For example, change the color of one PromoCard.
 
-Коли ви просите про зміну, ШІ запитає вас: **"Глобально чи Локально?"**
+## 3. Storybook-first development
 
-*   **Глобально:** Змінити сам токен. Наприклад, зміна `--color-primary` змінить колір у ВСІХ кнопках, лінках та заголовках системи.
-*   **Локально:** Створити новий **Variant** компонента. Наприклад, змінити колір тільки для однієї специфічної молекули (напр. `PromoCard`).
+Make the change in the component's .stories.jsx file first. Review it in Storybook, then apply it to the component.
 
----
+## 4. Bottom-up analysis
 
-## 3. Storybook-Driven Development (SDD)
+Resolve changes at the lowest suitable level: token, atom, molecule, then organism. This keeps styles consistent and avoids hardcoding.
 
-Пам'ятайте, що будь-яка ваша правка спочатку з'являється в **Storybook**. 
-- Якщо ви просите "зроби червоним", ШІ спочатку оновить `.stories.jsx`.
-- Тільки після вашої перевірки візуального результату в Stories, він перенесе зміни в основний проект.
+## 5. SVG and icon imports
 
----
+Treat each SVG or icon as an atom. Keep it in its own file, export it as a JavaScript constant, and import it wherever needed.
 
-## 4. Каскадний Аналіз (Bottom-Up)
-
-ШІ завжди намагається вирішити проблему на найнижчому рівні:
-1. Спочатку через **Токен**.
-2. Потім через **Атом**.
-3. І лише в останню чергу через **Молекулу** чи **Організм**.
-
-Це гарантує, що система не "розсиплеться" від хардкоду.
-
----
-
-## 5. Import Contract (SVG та іконки)
-
-SVG та іконки — це атоми. Правило просте:
-
-- Кожен SVG живе у власному файлі атому: `atoms/IconChevron/IconChevron.js`
-- Він експортується як JS-константа: `export const chevronIcon = \`<svg>...</svg>\``
-- Будь-який інший файл **імпортує** його, а не копіює
-
-**Чому це важливо:** inline SVG у stories або організмі — це прихований дублікат. Коли атом змінюється, дублікат залишається незміненим. Система мовчки розходиться. ШІ виконує grep перед кожною зміною атому щоб знайти такі дублікати.
-
----
-*Використовуйте ці принципи для підтримки ідеального порядку в проекті.*
+Do not duplicate inline SVG in stories or organisms. Before changing an icon atom, search for copies so every use stays consistent.

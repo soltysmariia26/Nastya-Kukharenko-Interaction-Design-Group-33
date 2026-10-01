@@ -1,40 +1,27 @@
 ---
 name: atomic-refactor
-description: "Рефакторинг під Atomic Design. ПРАВИЛО: Двокроковий підхід (план -> дія). ПРАВИЛО: Storybook-First перед заміною в коді."
+description: "Refactor existing code to Atomic Design. Always present a plan and get confirmation before editing; use Storybook before replacing code."
 ---
 
-# Atomic Refactor — поетапний рефакторинг
+# Atomic Refactor — staged migration
 
-Ти виконуєш рефакторинг існуючого коду під систему. Це критична операція, яка вимагає обережності.
+Never edit immediately.
 
-## ВАЖЛИВО — Двокроковий підхід
-Ніколи не змінюй код одразу.
-**Крок 1:** Аналіз і показ плану (з таблицею файлів і рядків).
-**Крок 2:** Виконання після явного підтвердження користувачем.
+1. Analyze and present a file-and-line plan.
+2. Edit only after explicit user confirmation.
 
-## ВАЖЛИВО — Storybook-First
-При винесенні будь-якого компонента (Атому чи Молекули) з існуючого коду:
-1. Спершу створи його нову версію в папці `design-system/` (з 4 файлами: jsx, css, stories, readme) з використанням токенів.
-2. Переконайся, що він візуально працює в Storybook.
-3. ТІЛЬКИ ПІСЛЯ ЦЬОГО замінюй старий код у проєкті на імпорт нового компонента.
+## Storybook-first extraction
 
-## Режим: tokens
-Тільки заміна хардкодів на токени.
-1. **Аналіз:** Знайди хардкоди, співстав з `TOKENS.md`.
-2. Виведи таблицю: `| Файл | Рядок | Поточне значення | Токен | Впевненість |`.
-3. Після підтвердження — заміни. Зберігай бекапи змінених файлів (або використовуй git-підхід, якщо дозволено).
+Before replacing existing code, create the component's four files in design-system/ using tokens and confirm it works in Storybook.
 
-## Режим: atom/molecule/organism [Назва]
-1. **Аналіз:** Знайди всі місця використання цього елемента в "дикому" коді.
-2. **План:** Запропонуй структуру нового компонента (Props, Variants).
-3. **Виконання:**
-   - Створи компонент за правилами `atomic-component`.
-   - Заміни входження в оригінальних файлах.
-   - Онови `design-system/index.js` та `COMPONENTS.md`.
+## Mode: tokens
 
-## Режим: all
-Автоматична послідовність (крок за кроком, з підтвердженням на кожному етапі):
-1. Токени.
-2. Атоми з найбільшою кількістю входжень.
-3. Молекули.
-4. Організми.
+Find hardcoded values and match them to TOKENS.md. Present a table of file, line, current value, token, and confidence. After confirmation, replace values and back up changed files.
+
+## Mode: atom, molecule, or organism [name]
+
+Find all usages in existing code and propose the component structure, props, and variants. After confirmation, create the component using atomic-component rules, replace existing usages, and update design-system/index.js and COMPONENTS.md.
+
+## Mode: all
+
+Migrate one stage at a time, with confirmation at each stage: tokens, most-used atoms, molecules, organisms.

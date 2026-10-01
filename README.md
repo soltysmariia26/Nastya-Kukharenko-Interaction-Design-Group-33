@@ -1,158 +1,107 @@
 # Atomic Design + Vibe Coding — Claude Code Plugin
 
-П'ять команд які перетворюють Claude Code на повноцінний
-інструмент для побудови і підтримки Atomic Design систем.
+Five commands for building and maintaining Atomic Design systems with Claude Code.
 
----
+## Install
 
-## Встановлення
-
-```bash
-git clone [цей репо] atomic-design-plugin
+~~~bash
+git clone <repository-url> atomic-design-plugin
 cd atomic-design-plugin
 chmod +x install.sh
 ./install.sh
-```
+~~~
 
-Скрипт запитає: глобально (всі проєкти) чи локально (поточний проєкт).
+Choose a global install (all projects) or a local install (current project).
 
----
+## Commands
 
-## Команди
+### /atomic-init [product description]
 
-### `/atomic-init [опис продукту]`
-**Коли:** починаєш з нуля, нема нічого.
+Use for a new project. Creates user flows, inventories components, drafts design tokens, and creates the system structure.
 
-Що робить:
-- Аналізує опис і формує USER-FLOWS.md
-- Інвентаризує всі потрібні компоненти → COMPONENTS.md
-- Генерує стартові токени (або витягує з мудборду) → TOKENS.md
-- Створює повну файлову структуру
+Example: /atomic-init B2B analytics dashboard for metrics and team management
 
-```
-/atomic-init SaaS дашборд для аналітики, B2B, основні дії: перегляд метрик, управління командою
-```
+### /atomic-audit [code path]
 
----
+Use with an existing prototype or site. Scans code for hardcoded styles and drift, drafts TOKENS.md and COMPONENTS.md, and reports the ten highest-priority issues.
 
-### `/atomic-audit [шлях до коду]`
-**Коли:** є готовий прототип або сайт, треба навести лад.
+Example: /atomic-audit ./src
 
-Що робить:
-- Сканує весь код
-- Знаходить всі хардкоди (кольори, відступи, радіуси)
-- Виявляє style drift
-- Генерує TOKENS.md + COMPONENTS.md з того що є
-- Дає звіт з топ-10 проблем
+### /atomic-refactor [scope]
 
-```
-/atomic-audit ./src
-```
+Use after an audit to migrate code in stages. Shows a plan before editing and backs up files before changes.
 
----
+~~~text
+/atomic-refactor tokens       Replace hardcoded values with tokens
+/atomic-refactor atom Button  Extract a component
+/atomic-refactor all          Refactor in stages
+~~~
 
-### `/atomic-refactor [що рефакторити]`
-**Коли:** є система (після audit), треба поступово переводити код на неї.
+### /atomic-token [action] [token] [value]
 
-Завжди двокроковий: спочатку показує план, потім виконує.
-Робить backup перед кожною зміною.
+Add or change a token. Assesses impact before broad changes.
 
-```
-/atomic-refactor tokens          — спочатку замінити хардкоди
-/atomic-refactor atom Button     — винести конкретний компонент
-/atomic-refactor all             — повний рефакторинг поетапно
-```
-
----
-
-### `/atomic-token [дія] [токен] [значення]`
-**Коли:** треба додати або змінити токен.
-
-Завжди оцінює вплив. Для масштабних змін — двокроковий підхід.
-
-```
+~~~text
 /atomic-token add radius 20px
 /atomic-token change primary #4F46E5
 /atomic-token breakpoint wide 1920px
 /atomic-token show
-```
+~~~
 
----
+### /atomic-component [action] [level] [name]
 
-### `/atomic-component [дія] [рівень] [Назва]`
-**Коли:** будуєш або редагуєш конкретний компонент.
+Create, edit, or check a component. Reads TOKENS.md and COMPONENTS.md first. Before editing, searches for inline copies of the component; afterward, lists dependent components to review.
 
-Завжди читає TOKENS.md і README перед роботою.
-При редагуванні — виконує grep для пошуку inline дублікатів атому перед змінами (COMPONENTS.md описує архітектуру, grep описує реальність).
-Після зміни показує залежні компоненти для перевірки.
-
-```
+~~~text
 /atomic-component create atom Button
 /atomic-component create molecule FormField
 /atomic-component edit atom Button
 /atomic-component check atom Button
-```
+~~~
 
----
+## Typical workflows
 
-## Типовий workflow
+New project:
 
-### Новий проєкт
-```
-/atomic-init [опис]
-→ переглянь і скоригуй TOKENS.md
+~~~text
+/atomic-init [description]
+Review TOKENS.md
 /atomic-component create atom Button
 /atomic-component create atom Input
 /atomic-component create molecule FormField
-...
-```
+~~~
 
-### Існуючий прототип
-```
+Existing prototype:
+
+~~~text
 /atomic-audit ./src
-→ переглянь звіт
+Review the report
 /atomic-refactor tokens
-→ затверди план
+Approve the plan
 /atomic-refactor atom Button
-...
-```
+~~~
 
-### Зміна дизайну
-```
-/atomic-token change primary #новий-колір
-→ всі компоненти підхоплять автоматично
-```
+Design change:
 
----
+~~~text
+/atomic-token change primary #new-color
+~~~
 
-## Структура файлів після встановлення
+## Installed files
 
-```
-~/.claude/skills/          (глобально)
+Global skills go in ~/.claude/skills/. Local skills go in .claude/skills/.
+
+~~~text
+.claude/skills/
 ├── atomic-init/SKILL.md
 ├── atomic-audit/SKILL.md
 ├── atomic-refactor/SKILL.md
 ├── atomic-token/SKILL.md
 └── atomic-component/SKILL.md
-```
+~~~
 
-або
+## Compatibility
 
-```
-.claude/skills/            (локально в проєкті)
-└── ...
-```
+Works with Claude Code CLI and IDE integrations such as Cursor, VS Code, Windsurf, and Zed.
 
----
-
-## Сумісність
-
-Працює у будь-якому середовищі з Claude Code:
-- Claude Code CLI (`claude` в терміналі)
-- Cursor (через Claude Code інтеграцію)
-- VS Code (через розширення)
-- Windsurf, Zed та інші IDE з підтримкою Claude Code
-
----
-
-Зроблено на основі Atomic Design фреймворку.
+Based on the Atomic Design framework.

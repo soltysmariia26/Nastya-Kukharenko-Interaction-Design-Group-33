@@ -1,27 +1,27 @@
-# Atomic Design: Gemini AI Upgrades
+# Atomic Design: Gemini Skill Improvements
 
-Цей документ описує покращення, внесені до Gemini-версій скілів для забезпечення вищої якості та візуальної цілісності дизайн-системи.
+These changes improve design-system quality and consistency in the Gemini skills.
 
-## 1. Storybook-Driven Development (SDD)
-**Проблема:** ШІ часто редагує код компонента напряму, не бачачи результату в ізольованому середовищі.
-**Рішення:** Скіли зобов'язують Gemini CLI оновлювати `.stories.jsx` ПЕРЕД внесенням змін у `.jsx` або `.css`. 
-**Вигода:** Ви гарантовано отримуєте працюючі stories, а компонент перевіряється на всіх станах (hover, loading, disabled) до його впровадження.
+## 1. Storybook-first development
 
-## 2. Каскадний Аналіз Залежностей (Bottom-Up)
-**Проблема:** Зміни в Organisms (напр. Header) не відображаються в Atoms (напр. Button), що призводить до хардкоду стилів у великих компонентах.
-**Рішення:** Впроваджено обов'язковий аналіз "Знизу-Вгору". Якщо приходить запит на зміну Організму, ШІ перевіряє:
-1. Чи є це властивістю Токену?
-2. Чи є це властивістю Атому?
-3. Чи є це властивістю Молекули?
-Зміна вноситься в найнижчу ланку, а потім прокидається (prop propagation) до організму.
+**Problem:** Direct component edits hide the result in isolation.
 
-## 3. Протокол Візуальної Перевірки Токенів
-**Проблема:** Зміна кольору або відступу в `tokens/` може непередбачувано змінити вигляд випадкових компонентів.
-**Рішення:** При зміні будь-якого токену, ШІ зобов'язаний знайти найпростіший Атом, який використовує цей токен, і проаналізувати його Storybook. Якщо є візуальна регресія — зміна відхиляється.
+**Rule:** Update .stories.jsx before changing .jsx or .css. Cover states such as hover, loading, and disabled.
 
-## 4. Граф Залежностей у COMPONENTS.md
-**Проблема:** Слабке розуміння того, які компоненти залежать один від одного.
-**Рішення:** Після кожної зміни ШІ зобов'язаний оновити таблицю залежностей, щоб при майбутніх правках знати, які "сусідні" або "батьківські" компоненти потребують перевірки.
+## 2. Bottom-up dependency analysis
 
----
-*Документ створено для синхронізації стандартів між Gemini CLI та Claude.*
+**Problem:** Organism-level edits can duplicate styles already owned by atoms.
+
+**Rule:** For each requested change, check whether it belongs to a token, atom, or molecule before editing the organism. Implement it at the lowest suitable level and pass state through props.
+
+## 3. Token visual review
+
+**Problem:** A token change can unexpectedly affect many components.
+
+**Rule:** Find the simplest atom using the token and review its Storybook states before completing the change. Stop if a visual regression is likely.
+
+## 4. Component dependency graph
+
+After each change, update the dependency table in COMPONENTS.md so future edits identify related components to review.
+
+This document aligns the Gemini CLI and Claude skill standards.

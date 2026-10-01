@@ -1,211 +1,96 @@
 ---
 name: atomic-component
-description: Побудувати або відредагувати конкретний компонент (атом, молекулу, організм). Завжди читає TOKENS.md і README перед роботою. Після зміни показує залежні компоненти.
+description: Create, edit, or check an atom, molecule, or organism. Read TOKENS.md and COMPONENTS.md first; list dependent components after edits.
 allowed-tools: Read, Write, Bash(mkdir:*), Bash(cat:*), Bash(grep:*)
 argument-hint: "[create|edit|check] [atom|molecule|organism] [Name]"
 ---
 
-<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
-     Prose and detailed rules remain in Ukrainian for semantic precision.
-     Maintain this split in future iterations. -->
+# Atomic Component — component workflow
 
-# Atomic Component — робота з компонентом
+Work only in design-system/atoms/, design-system/molecules/, or design-system/organisms/.
 
-Ти будуєш або редагуєш конкретний компонент у дизайн-системі.
+## Rules
 
-## Scope
-- `design-system/atoms/`
-- `design-system/molecules/`
-- `design-system/organisms/`
+1. Storybook-first: for edits, update stories before JSX or CSS.
+2. Bottom-up: check token, atom, and molecule ownership before changing an organism. Edit the lowest suitable level.
+3. Propagate atom state through props. Do not hardcode atom styles inside organisms.
+4. For interactive components such as dropdowns, toggles, and modals, plan stories play(), a main.js handler, and markup in the consuming organism.
+5. Treat SVGs and icons as atoms. Export them as JS constants and import them. Inline SVG outside its atom is a duplication bug.
 
-## GOLDEN RULES
-1. **Storybook-First (SDD):** При edit — зміни спочатку в `stories.jsx`, потім в `jsx/css`.
-2. **Bottom-Up Cascade:** Якщо просять змінити Організм → спочатку перевір: це властивість Токену? → Атому? → Молекули? Змінюй на найнижчому рівні.
-3. **Prop Propagation:** Новий стан атому прокидається через пропси зверху вниз. Жодного хардкоду стилів атому всередині організму.
-4. **Interactivity Plan:** Якщо є інтерактивність (dropdown, toggle, modal) — відразу плануй: `stories play()`, `main.js` handler, HTML в організмах де компонент живе.
-5. **Import Contract:** SVG та іконки — це атоми. Вони мають бути JS-константами (`export const chevronIcon = \`...\``) і використовуватись через `import`. Inline SVG рядок у будь-якому файлі за межами самого атому — це порушення, не стилістичний вибір.
+## Do not
 
-## FORBIDDEN
-- Хардкодити що-небудь — тільки токени з TOKENS.md
-- Торкатися templates/, pages/, tokens/
-- Створювати компонент якщо схожий є в COMPONENTS.md
-- Вставляти inline SVG/markup якщо відповідний атом вже існує — використовуй `import`
+- Hardcode values; use tokens from TOKENS.md.
+- Edit templates/, pages/, or tokens/.
+- Create a component already listed in COMPONENTS.md.
+- Duplicate existing atom markup; import the atom instead.
 
-## HUMAN LANGUAGE TRANSLATOR
-Якщо користувач формулює запит "по-людськи":
-- **"Зроби більшим/меншим"** → знайди поточний токен (напр. `--text-md`), перейди на наступний крок шкали (`--text-lg` / `--text-sm`).
-- **"Додай повітря / стисни"** → перейди на більший / менший `--space-*`.
-- **"Зроби [колір]"** → знайди в `TOKENS.md` семантичний колір (`--color-primary`, `--color-danger` тощо).
-- **"Округли / зроби гостріше"** → перейди по шкалі `--radius-*`.
+## Map natural-language requests to tokens
 
-ЗАВЖДИ запитуй: *"Зробити це глобально (змінити сам токен) чи локально (новий variant компонента)?"*
+- “Make it larger/smaller”: move one step on the relevant scale, such as --text-md to --text-lg.
+- “Add space/tighten it”: move up or down the --space-* scale.
+- “Make it [color]”: use the matching semantic color in TOKENS.md.
+- “Round it/sharpen it”: move on the --radius-* scale.
+
+Always ask whether the change is global (change a token) or local (add a component variant).
 
 ## Input
-$ARGUMENTS:
-- `create atom Button` — створити новий атом
-- `create molecule FormField` — нова молекула
-- `edit atom Button` — редагувати існуючий
-- `check atom Button` — перевірити якість без змін
 
-Якщо $ARGUMENTS порожній — запитай що робити.
+$ARGUMENTS examples:
 
-## BEFORE ANY WORK
+- create atom Button
+- create molecule FormField
+- edit atom Button
+- check atom Button
 
-1. Прочитай `design-system/TOKENS.md`
-2. Прочитай `design-system/COMPONENTS.md`
-3. Якщо компонент існує — прочитай його README.md
-4. Якщо молекула — прочитай README всіх дочірніх атомів
+If empty, ask what to do.
+
+## Before work
+
+Read design-system/TOKENS.md and design-system/COMPONENTS.md. If the component exists, read its README. For a molecule, also read the README files of its child atoms.
 
 ## Mode: create [level] [Name]
 
-### Check
-Чи є вже в COMPONENTS.md? Якщо є — запитай чи точно треба новий.
+Check COMPONENTS.md first. If the component exists, ask before creating another. Ask for variants, sizes, states, and a reference if unclear.
 
-### Designer Input
-Запитай якщо не зрозуміло:
-- Які variants потрібні?
-- Які sizes?
-- Які states?
-- Є референс або скріншот?
+Create a folder with four files:
 
-### File Structure
+1. [Name].jsx — component logic and props; use PropTypes or a TypeScript interface.
+2. [Name].css — CSS variables only; no raw dimensions or colors.
+3. [Name].stories.jsx — cover every variant, size, and state.
+4. README.md — props, behavior, limits, examples, and dependencies.
 
-Для атому `atoms/Button/`:
-
-**Button.jsx** — компонент з усіма props
-```jsx
-// Всі variants, sizes, states
-// Тільки через пропси — без захардкодженої логіки зовнішнього вигляду
-// PropTypes або TypeScript interface обов'язково
-```
-
-**Button.css** — тільки CSS змінні
-```css
-/* ТІЛЬКИ var(--token-name) */
-/* Нуль значень типу 16px, #color, тощо */
-```
-
-**Button.stories.jsx** — story для КОЖНОГО variant і state
-```jsx
-// Primary, Secondary, Ghost, Danger, Link
-// Кожен розмір: sm, md, lg
-// Кожен стан: default, hover, disabled, loading
-// Загальна кількість stories: [variants × sizes] + окремі states
-```
-
-**README.md** — контракт компонента
-```markdown
-# Button
-
-## Props
-| Prop | Type | Default | Опис |
-|------|------|---------|------|
-
-## Variants
-...
-
-## Sizes
-...
-
-## States
-...
-
-## Обмеження (що компонент НЕ робить)
-- ...
-
-## Залежності
-Використовується в: [список молекул]
-Використовує: [список атомів — якщо молекула]
-
-## Приклади
-\`\`\`jsx
-<Button variant="primary" size="md">Зберегти</Button>
-\`\`\`
-```
-
-Після створення:
-- Додати запис у `design-system/COMPONENTS.md` (з колонкою Залежності)
-- Додати експорт у `design-system/index.js`: `export * from './[level]/[Name]/[Name]';`
-- Додати імпорт у `design-system/index.css`: `@import "./[level]/[Name]/[Name].css";`
+Then update COMPONENTS.md, design-system/index.js, and design-system/index.css.
 
 ## Mode: edit [level] [Name]
 
-### Step 1 — Read current state
-Прочитай всі 4 файли компонента.
-Якщо Молекула/Організм — прочитай README вкладених атомів.
+1. Read all four component files.
+2. For molecules and organisms, read child-atom READMEs.
+3. Before editing, search design-system/ for inline copies of the changing atom. Search by a distinctive SVG path, class, or markup fragment:
 
-### Step 2 — Bottom-Up check
-Якщо змінюється Молекула або Організм:
-1. Чи це властивість Токену? → змінюй токен через `/atomic-token`
-2. Чи це властивість Атому? → змінюй Атом, зміна прокинеться вгору
-3. Тільки якщо це специфіка саме цього рівня — змінюй тут.
+~~~bash
+grep -r "[distinctive string]" design-system/ --include="*.js" --include="*.jsx" --include="*.html"
+~~~
 
-### Step 2b — Grep for inline duplicates (ОБОВ'ЯЗКОВО перед виконанням)
-Перед будь-якими змінами — знайди приховані залежності, яких нема в COMPONENTS.md:
+Any match outside an import is a hidden dependency; update it in the same pass. COMPONENTS.md describes intended architecture; grep reveals actual usage. Check both.
 
-1. Визнач ключовий рядок атому що змінюється (SVG path, унікальний клас, фрагмент markup).
-2. Виконай grep по всьому `design-system/`:
-   ```
-   grep -r "[ключовий рядок]" design-system/ --include="*.js" --include="*.jsx" --include="*.html"
-   ```
-3. Будь-який файл що містить цей рядок **не через import** — прихований залежний. Він має бути оновлений у тому ж проході.
-
-> COMPONENTS.md описує архітектуру. grep описує реальність. Обидва — обов'язкові.
-
-### Step 3 — Clarify task
-Що саме треба змінити? Якщо є скріншот або референс — використай.
-
-### Step 4 — Storybook-First
-Внеси зміни СПОЧАТКУ у `[Name].stories.jsx` — додай або оновити story для нового стану/варіанту.
-Тільки після цього — зміни в `[Name].jsx` і `[Name].css`.
-
-### Step 5 — Impact assessment
-```
-Зміна [Компонента] вплине на:
-[список залежних молекул/організмів з COMPONENTS.md]
-
-Рекомендую перевірити в Storybook після зміни.
-```
-
-### Step 6 — Execute
-Зміни тільки те що попросили.
-Оновити README якщо змінились props або behavior.
+4. Clarify the requested change. Use any provided reference.
+5. Update [Name].stories.jsx first, then JSX and CSS.
+6. List dependent molecules and organisms from COMPONENTS.md.
+7. Change only the requested behavior and update README.md if props or behavior changed.
 
 ## Mode: check [level] [Name]
 
-Перевір без змін:
-1. Чи всі 4 файли присутні?
-2. Чи є хардкоди у .css файлі?
-3. Чи stories покривають всі variants і states?
-4. Чи є aria-атрибути для accessibility?
-5. Чи оновлений COMPONENTS.md і index.js?
-6. Чи немає inline SVG/markup у файлах-споживачах що дублює цей атом? (grep по ключовому рядку атому)
+Check without editing:
 
-Виведи звіт:
-```
-Перевірка [Назва]:
-✅ Всі 4 файли присутні
-⚠️ Button.css: знайдено хардкод #3B82F6 (рядок 12) → замінити на --color-primary
-✅ Stories: 15 stories для 5 variants × 3 sizes
-⚠️ Відсутній aria-label для loading стану
-✅ COMPONENTS.md: оновлено
-✅ index.js: експорт є
-⚠️ SiteHeader.stories.js:47 містить inline копію SVG — має імпортувати IconChevron.js
-```
+1. Are all four files present?
+2. Does CSS contain hardcoded values?
+3. Do stories cover every variant and state?
+4. Are accessibility attributes present?
+5. Are COMPONENTS.md and index.js current?
+6. Do consumer files contain duplicate inline SVG or markup?
 
-## After Any Work
+Report concise findings with file and line locations.
 
-```
-✅ [Назва] [створено/оновлено]
+## After work
 
-Файли:
-- design-system/[рівень]/[Назва]/[Назва].jsx
-- design-system/[рівень]/[Назва]/[Назва].css
-- design-system/[рівень]/[Назва]/[Назва].stories.jsx
-- design-system/[рівень]/[Назва]/README.md
-
-Перевір в Storybook: /[рівень]/[Назва]
-
-Залежні компоненти для перевірки:
-[список — якщо редагували існуючий]
-```
+Report the component, created or changed files, Storybook path, and dependent components to review.

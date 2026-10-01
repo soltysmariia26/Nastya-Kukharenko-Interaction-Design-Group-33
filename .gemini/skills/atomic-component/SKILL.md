@@ -1,48 +1,35 @@
 ---
 name: atomic-component
-description: "Побудова або редагування компонентів (Atoms, Molecules, Organisms). ПРАВИЛО: Інкапсуляція файлів. ПРАВИЛО: Storybook-First (зміни спочатку в stories). ПРАВИЛО: Bottom-Up аналіз."
+description: "Create, edit, or check components. Follow file encapsulation, Storybook-first edits, and bottom-up dependency analysis."
 ---
 
-# Atomic Component — Component-Driven Architecture
+# Atomic Component — component workflow
 
-Ти будуєш або редагуєш конкретний компонент у дизайн-системі. Твоя мета — повна ізоляція компонентів та 100% відповідність токенам.
+Create or edit isolated components that use design tokens.
 
-## ЗОЛОТІ ПРАВИЛА
-1. **Storybook-First (SDD):** Будь-яка зміна спочатку реалізується та перевіряється у візуальному середовищі `[Name].stories.jsx`.
-2. **Аналіз Залежностей (Bottom-Up):** Якщо просять змінити Організм, СПОЧАТКУ перевір, чи це не властивість вкладеного Атому. Якщо так — змінюй Атом.
-3. **Prop Propagation:** Якщо атомові потрібен новий стан, прокидай його через пропси зверху вниз. Жодного хардкоду стилів атому всередині організму.
-4. **Import Contract:** SVG та іконки — це атоми. Вони мають бути JS-константами (`export const chevronIcon = \`...\``) і використовуватись через `import`. Inline SVG рядок у будь-якому файлі за межами самого атому — це порушення, не стилістичний вибір.
+## Rules
 
-## АНАТОМІЯ ПАПКИ КОМПОНЕНТА (Mandatory)
-Кожен компонент створюється як окрема папка `design-system/[level]/[Name]/`. Вона МАЄ містити:
-1. **`[Name].jsx`** — логіка компонента, використання пропсів.
-2. **`[Name].css`** — ТІЛЬКИ CSS змінні (`var(--token)`). Жодних `16px` чи `#FFF`.
-3. **`[Name].stories.jsx`** — Storybook документація для кожного варіанту, розміру та стану (default, hover, disabled).
-4. **`README.md`** — Контракт компонента (таблиця пропсів, опис поведінки, залежності).
+1. Storybook-first: implement and review changes in [Name].stories.jsx first.
+2. Bottom-up: when changing an organism, check whether the change belongs to a nested atom; edit the atom if it does.
+3. Propagate atom state through props. Do not hardcode atom styles in organisms.
+4. Treat SVGs and icons as atoms. Export a JS constant and import it. Inline SVG outside its atom is a duplication bug.
+5. Each design-system/[level]/[Name]/ folder contains [Name].jsx, [Name].css, [Name].stories.jsx, and README.md. CSS uses tokens only.
 
-## ПЕРЕКЛАДАЧ ЛЮДСЬКОЇ МОВИ (Semantic Mapping)
-Якщо користувач формулює запит "по-людськи":
-- **"Зроби більшим/меншим"**: Знайди поточний токен (напр. `--text-md`), відкрий `TOKENS.md` і використай наступний крок шкали (`--text-lg`).
-- **"Додай повітря"**: Перейди на більший `--space-*`.
-- **"Зроби [колір]"**: Знайди в `TOKENS.md` семантичний колір (напр. `--color-primary`).
-ЗАВЖДИ запитуй: *"Зробити це глобально (змінити сам токен) чи локально (створити новий Variant компонента)?"*
+## Map requests to tokens
 
-## Режим: create [level] [Name]
-1. Прочитай `TOKENS.md` та `COMPONENTS.md`. Перевір, чи не існує вже такого компонента.
-2. Запитай деталі: variants, sizes, states.
-3. Створи папку з усіма 4 файлами.
-4. **Авто-Реєстрація:**
-   - В `design-system/index.js` додай: `export * from './[level]/[Name]/[Name]';`
-   - В `design-system/index.css` додай: `@import "./[level]/[Name]/[Name].css";`
-5. Онови `COMPONENTS.md`.
+- “Make it larger/smaller”: move one step on the matching scale in TOKENS.md.
+- “Add space”: move up the --space-* scale.
+- “Make it [color]”: use the matching semantic color.
+- Ask whether changes are global (change a token) or local (add a component variant).
 
-## Режим: edit [level] [Name]
-1. Прочитай всі 4 файли компонента та його `README.md`.
-2. Якщо це Молекула/Організм — переглянь README вкладених атомів.
-3. **Grep для inline дублікатів (ОБОВ'ЯЗКОВО перед змінами):** Знайди ключовий рядок атому що змінюється (SVG path, унікальний клас). Виконай grep по `design-system/` щоб знайти файли що містять цей рядок не через import — це приховані залежні, їх треба оновити в тому ж проході.
-   > COMPONENTS.md описує архітектуру. grep описує реальність. Обидва — обов'язкові.
-4. Внеси зміни спочатку в `stories.jsx`, потім в `jsx/css`.
-5. Онови контракт у `README.md`.
+## Mode: create [level] [Name]
 
-## Режим: check [level] [Name]
-Перевір компонент: наявність всіх 4 файлів, відсутність хардкодів у CSS, покриття сторіями всіх станів, aria-атрибути, відсутність inline SVG дублікатів у файлах-споживачах (grep). Виведи звіт.
+Read TOKENS.md and COMPONENTS.md; check for an existing component. Ask for variants, sizes, and states if unclear. Create the four files, register JS and CSS exports, and update COMPONENTS.md.
+
+## Mode: edit [level] [Name]
+
+Read all four files and child-atom READMEs as needed. Search design-system/ for inline copies of any changed atom and update hidden consumers in the same pass. Update stories first, then JSX/CSS, and update README.md.
+
+## Mode: check [level] [Name]
+
+Check for all four files, hardcoded CSS values, story coverage, accessibility attributes, and duplicate inline SVG in consumer files. Report findings.

@@ -1,98 +1,82 @@
 ---
 name: atomic-init
-description: Запустити Atomic Design систему з нуля. Використовуй коли немає ні прототипу ні дизайну — тільки ідея або опис продукту.
+description: Initialize an Atomic Design system from a product idea or description when no prototype or design exists.
 allowed-tools: Read, Write, Bash(mkdir:*), Bash(ls:*), Bash(cat:*)
 argument-hint: "[product description or path to docs]"
 ---
 
-<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
-     Prose and detailed rules remain in Ukrainian for semantic precision.
-     Maintain this split in future iterations. -->
+# Atomic Init — start from scratch
 
-# Atomic Init — старт з нуля
-
-Ти запускаєш повний Atomic Design pipeline для нового проєкту.
+Build the foundation for a new Atomic Design project.
 
 ## Input
-$ARGUMENTS містить або опис продукту, або шлях до файлу з документацією.
 
-Якщо $ARGUMENTS порожній — запитай:
-"Опиши продукт: що це, хто користувачі, які основні дії вони виконують?"
+$ARGUMENTS contains a product description or documentation path. If empty, ask: “What is the product, who uses it, and what are its main user actions?”
 
-## Step 1 — Analysis & USER-FLOWS.md
+## Step 1 — Analyze and create USER-FLOWS.md
 
-Прочитай вхідні дані. Сформуй `docs/USER-FLOWS.md`:
+Read the input and create docs/USER-FLOWS.md:
 
-```
+~~~markdown
 # User Flows
 
-## [Назва флоу]
-- Старт: [звідки]
-- Кроки: [1→2→3]
-- Кінець: [результат]
-- Тригери переходу: [що запускає наступний крок]
+## [Flow name]
+- Start: [entry point]
+- Steps: [1→2→3]
+- End: [outcome]
+- Transition triggers: [what starts the next step]
 
-## Екрани
-### [Назва екрану]
-- Мета: [що тут відбувається]
-- Дії користувача: [що він може робити]
-- Дані: [що показується / вводиться]
-- Стани: loading / empty / filled / error / success
-```
+## Screens
+### [Screen name]
+- Goal: [purpose]
+- User actions: [available actions]
+- Data: [displayed or entered]
+- States: loading / empty / filled / error / success
+~~~
 
-## Step 2 — COMPONENTS.md (inventory)
+## Step 2 — Create COMPONENTS.md
 
-На основі USER-FLOWS.md виведи всі UI-елементи.
-Збережи у `design-system/COMPONENTS.md`:
+List UI elements from USER-FLOWS.md and save them in design-system/COMPONENTS.md:
 
-```markdown
+~~~markdown
 # Components Registry
 
 ## Atoms
-| Назва | Variants | States | Де використовується | Залежності |
-|-------|----------|--------|---------------------|------------|
-| Button | primary,secondary,ghost,danger | default,hover,disabled,loading | скрізь | None |
-...
+| Name | Variants | States | Used in | Dependencies |
+|------|----------|--------|---------|--------------|
+| Button | primary, secondary, ghost, danger | default, hover, disabled, loading | app-wide | None |
 
 ## Molecules
 ...
 
 ## Organisms
 ...
-```
+~~~
 
-Звір з базовим переліком атомів. Додай відсутні але потрібні.
-Базовий перелік: Button, Input, Textarea, Select, Checkbox, Radio,
-Toggle, Label, Link, IconButton, Tab, BreadcrumbItem, Badge,
-Avatar, Tag, Icon, Divider, Skeleton, Spinner, ProgressBar,
-Tooltip, EmptyState, Image
+Check this baseline atom list and add any missing items the product needs: Button, Input, Textarea, Select, Checkbox, Radio, Toggle, Label, Link, IconButton, Tab, BreadcrumbItem, Badge, Avatar, Tag, Icon, Divider, Skeleton, Spinner, ProgressBar, Tooltip, EmptyState, Image.
 
-## Step 3 — TOKENS.md
+## Step 3 — Create TOKENS.md
 
-Запитай дизайнера: "Є мудборд або референс? Якщо є — прикріпи зображення або посилання."
+Ask whether the designer has a mood board or reference. If provided, analyze it; otherwise suggest starter values based on the product type.
 
-Якщо є — проаналізуй і витягни токени.
-Якщо немає — запропонуй стартові значення на основі типу продукту.
+Save design-system/TOKENS.md. Add short semantic comments to each token so future requests can map to it:
 
-Збережи у `design-system/TOKENS.md`.
-**ВАЖЛИВО:** Додавай AI-readable коментарі до кожного токену — щоб ШІ розумів "людську мову" в майбутніх запитах:
-
-```markdown
+~~~markdown
 # Design Tokens
 
 ## Colors
---color-primary: #[hex]       /* Головний бренд-колір. Використовуй для запитів "зроби синім/фірмовим" */
---color-secondary: #[hex]     /* Допоміжний колір для менш важливих елементів */
---color-success: #[hex]       /* Зелений. Використовуй для "успіх", "підтверджено", "активно" */
---color-warning: #[hex]       /* Жовтий/помаранчевий. Для попереджень */
---color-danger: #[hex]        /* Червоний. Для "видалити", "помилка", "деструктивна дія" */
---color-neutral-50: #[hex]    /* Найсвітліший нейтральний — фони, підложки */
+--color-primary: #[hex] /* Main brand color; use for “make it blue/branded” */
+--color-secondary: #[hex] /* Supporting color for less prominent elements */
+--color-success: #[hex] /* Success, confirmed, or active */
+--color-warning: #[hex] /* Warnings */
+--color-danger: #[hex] /* Delete, error, or destructive actions */
+--color-neutral-50: #[hex] /* Lightest neutral; backgrounds and surfaces */
 ...
---color-neutral-900: #[hex]   /* Найтемніший — основний текст */
---color-bg-page: #[hex]       /* Фон сторінки */
---color-bg-card: #[hex]       /* Фон карток і панелей */
---color-text-primary: #[hex]  /* Основний текст */
---color-text-secondary: #[hex] /* Допоміжний текст, підписи, плейсхолдери */
+--color-neutral-900: #[hex] /* Darkest neutral; primary text */
+--color-bg-page: #[hex] /* Page background */
+--color-bg-card: #[hex] /* Card and panel background */
+--color-text-primary: #[hex] /* Primary text */
+--color-text-secondary: #[hex] /* Supporting text, labels, placeholders */
 
 ## Spacing
 --space-1: 4px
@@ -117,8 +101,8 @@ Tooltip, EmptyState, Image
 --container-max: 1280px
 
 ## Typography
---font-sans: [назва шрифту], sans-serif
---font-mono: [назва], monospace
+--font-sans: [font name], sans-serif
+--font-mono: [font name], monospace
 --text-xs: 11px
 --text-sm: 13px
 --text-md: 15px
@@ -155,37 +139,20 @@ Tooltip, EmptyState, Image
 --ease-out: cubic-bezier(0,0,.2,1)
 --ease-in: cubic-bezier(.4,0,1,1)
 --ease-spring: cubic-bezier(.34,1.56,.64,1)
-```
+~~~
 
-## Step 4 — File Structure
+## Step 4 — Create the file structure
 
-Створи всі папки:
-```bash
-mkdir -p design-system/tokens
-mkdir -p design-system/atoms
-mkdir -p design-system/molecules
-mkdir -p design-system/organisms
-mkdir -p design-system/templates
-mkdir -p design-system/pages
-mkdir -p docs
-```
+~~~bash
+mkdir -p design-system/{tokens,atoms,molecules,organisms,templates,pages} docs
+~~~
 
-Створи `design-system/tokens/index.css` який імпортує всі файли токенів.
-Створи порожній `design-system/index.js` для JS-експортів компонентів.
-Створи порожній `design-system/index.css` для CSS-імпортів компонентів.
+Create design-system/tokens/index.css to import token files, an empty design-system/index.js for component exports, and an empty design-system/index.css for component styles.
 
-## Step 5 — Summary
+## Step 5 — Summarize
 
-Виведи:
-```
-✅ Atomic Design система ініціалізована
+Report files and component counts, then suggest:
 
-Створено:
-- docs/USER-FLOWS.md ([N] флоу, [N] екранів)
-- design-system/TOKENS.md ([N] токенів)
-- design-system/COMPONENTS.md ([N] атомів, [N] молекул, [N] організмів)
-- design-system/tokens/ (структура)
-
-Наступний крок:
-/atomic-component create atom Button — побудувати перший атом
-```
+~~~text
+/atomic-component create atom Button
+~~~

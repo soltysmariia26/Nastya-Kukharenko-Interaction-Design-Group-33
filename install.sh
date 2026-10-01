@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────
-# Atomic Design Plugin — встановлення
+# Atomic Design Plugin — installer
 # ─────────────────────────────────────────────────────────────
 
 set -e
@@ -15,69 +15,69 @@ echo "║   Atomic Design + Vibe Coding Plugin     ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 
-# Запитай тип встановлення
-echo "Куди встановити?"
-echo "  1) Глобально (~/.claude) — доступно у всіх проєктах"
-echo "  2) Локально (.claude) — тільки для поточного проєкту"
+# Choose install type
+echo "Where should the plugin be installed?"
+echo "  1) Globally (~/.claude) — available in all projects"
+echo "  2) Locally (.claude) — current project only"
 echo ""
-read -p "Вибір [1/2]: " choice
+read -p "Choose [1/2]: " choice
 
 if [ "$choice" = "1" ]; then
   TARGET="$GLOBAL_CLAUDE"
-  echo "→ Глобальне встановлення: $TARGET"
+  echo "→ Global install: $TARGET"
 else
   TARGET="$PROJECT_CLAUDE"
-  echo "→ Локальне встановлення: $TARGET"
+  echo "→ Local install: $TARGET"
 fi
 
-# Створи папки
+# Create directories
 mkdir -p "$TARGET/skills"
 
-# Копіюй skills
+# Copy skills
 echo ""
-echo "Копіюю skills..."
+echo "Copying skills..."
 for skill in atomic-init atomic-audit atomic-refactor atomic-token atomic-component; do
   cp -r "$PLUGIN_DIR/.claude/skills/$skill" "$TARGET/skills/"
   echo "  ✓ /$skill"
 done
 
-# Копіюй або merge CLAUDE.md
+# Copy or merge CLAUDE.md
 if [ -f "$TARGET/../CLAUDE.md" ] && [ "$choice" = "2" ]; then
   echo ""
-  echo "⚠️  Знайдено існуючий CLAUDE.md"
-  read -p "Додати правила Atomic Design до нього? [y/n]: " merge
+  echo "⚠️  Existing CLAUDE.md found"
+  read -p "Append the Atomic Design rules? [y/n]: " merge
   if [ "$merge" = "y" ]; then
     echo "" >> "$TARGET/../CLAUDE.md"
     echo "---" >> "$TARGET/../CLAUDE.md"
     cat "$PLUGIN_DIR/CLAUDE.md" >> "$TARGET/../CLAUDE.md"
-    echo "  ✓ CLAUDE.md оновлено"
+    echo "  ✓ CLAUDE.md updated"
   fi
 else
   if [ "$choice" = "1" ]; then
     if [ -f "$TARGET/../.claude/CLAUDE.md" ]; then
-      echo "  → CLAUDE.md вже існує, пропускаю"
+      echo "  → CLAUDE.md already exists; skipping"
     else
       cp "$PLUGIN_DIR/CLAUDE.md" "$GLOBAL_CLAUDE/CLAUDE.md"
-      echo "  ✓ ~/.claude/CLAUDE.md створено"
+      echo "  ✓ ~/.claude/CLAUDE.md created"
     fi
   else
     cp "$PLUGIN_DIR/CLAUDE.md" "CLAUDE.md"
-    echo "  ✓ CLAUDE.md створено"
+    echo "  ✓ CLAUDE.md created"
   fi
 fi
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║              Готово! ✅                  ║"
+echo "║               Done! ✅                    ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
-echo "Доступні команди в Claude Code:"
+echo "Available Claude Code commands:"
 echo ""
-echo "  /atomic-init     — новий проєкт з нуля"
-echo "  /atomic-audit    — витягти систему з прототипу"
-echo "  /atomic-refactor — рефакторинг існуючого сайту"
-echo "  /atomic-token    — додати/змінити токен"
-echo "  /atomic-component — побудувати/редагувати компонент"
+echo "  /atomic-init     — new project from scratch"
+echo "  /atomic-audit    — extract a system from a prototype"
+echo "  /atomic-refactor — refactor an existing site"
+echo "  /atomic-token    — add/change a token"
+echo "  /atomic-component — build/edit a component"
 echo ""
-echo "Запусти claude і введи /atomic-init щоб почати."
+echo "Run claude and enter /atomic-init to begin."
 echo ""

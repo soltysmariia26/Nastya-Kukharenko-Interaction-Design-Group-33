@@ -1,117 +1,68 @@
 ---
 name: atomic-audit
-description: Є готовий прототип або сайт — витягни з нього дизайн-систему. Знайди всі компоненти, хардкоди, style drift і сформуй TOKENS.md + COMPONENTS.md.
+description: Audit an existing prototype or site. Find components, hardcoded styles, and style drift; draft TOKENS.md and COMPONENTS.md.
 allowed-tools: Read, Write, Glob, Grep, Bash(find:*), Bash(cat:*)
 argument-hint: "[path to codebase, or leave empty for current directory]"
 ---
 
-<!-- HYBRID LANGUAGE: Section headers, mode labels, and step titles are in English for token efficiency.
-     Prose and detailed rules remain in Ukrainian for semantic precision.
-     Maintain this split in future iterations. -->
+# Atomic Audit — extract the system from existing code
 
-# Atomic Audit — екстракція системи з існуючого коду
-
-Ти аналізуєш існуючий код і витягуєш з нього дизайн-систему.
+Analyze the codebase and derive a design system.
 
 ## Input
-$ARGUMENTS — шлях до папки. Якщо порожній — використовуй поточну директорію.
 
-## Step 1 — File Scan
+$ARGUMENTS is a directory path. If empty, use the current directory.
 
-Знайди всі CSS/SCSS/JSX/TSX/HTML файли:
-```bash
-find $ARGUMENTS -type f \( -name "*.css" -o -name "*.scss" -o -name "*.jsx" -o -name "*.tsx" \) | head -50
-```
+## Step 1 — Scan files
 
-Прочитай їх. Збери повний список.
+Find CSS, SCSS, JSX, TSX, and HTML files. Read them and list files containing styles or components.
 
-## Step 2 — Hardcode Extraction (TOKENS-DRAFT)
+~~~bash
+find "$ARGUMENTS" -type f \( -name "*.css" -o -name "*.scss" -o -name "*.jsx" -o -name "*.tsx" -o -name "*.html" \) | head -50
+~~~
 
-Знайди в коді:
+## Step 2 — Extract hardcoded values
 
-**Colors** — всі hex, rgb(), rgba(), hsl():
-```bash
-grep -rh "#[0-9a-fA-F]\{3,6\}\|rgb(\|rgba(\|hsl(" $ARGUMENTS --include="*.css" --include="*.scss" --include="*.jsx" --include="*.tsx" | sort | uniq -c | sort -rn | head -50
-```
+Find:
 
-**Spacing** — значення padding/margin/gap:
-```bash
-grep -rh "padding:\|margin:\|gap:" $ARGUMENTS --include="*.css" --include="*.scss" | grep -o "[0-9]*px" | sort | uniq -c | sort -rn
-```
+- Colors: hex, rgb(), rgba(), and hsl() values.
+- Spacing: pixel or rem values for padding, margin, and gap.
+- Sizes: border-radius and font-size values.
+- Style drift: conceptually identical elements with different values, such as buttons with 4px and 5px radii.
 
-**Border-radius**:
-```bash
-grep -rh "border-radius:" $ARGUMENTS --include="*.css" --include="*.scss" | grep -o "[0-9]*px" | sort | uniq -c | sort -rn
-```
+Group repeated values and note their file locations.
 
-**Font-size**:
-```bash
-grep -rh "font-size:" $ARGUMENTS --include="*.css" --include="*.scss" | sort | uniq -c | sort -rn
-```
+## Step 3 — Inventory components
 
-Знайди **style drift** — однакові елементи з різними стилями.
+Find UI elements repeated at least twice. Classify each as an atom, molecule, or organism. Compare against a baseline such as Button, Input, and Card.
 
-## Step 3 — Component Inventory
+## Step 4 — Draft system files
 
-Знайди всі UI-елементи що повторюються 2+ рази.
-Класифікуй: атом / молекула / організм.
+In design-system/TOKENS.md, propose tokens from the hardcoded values. For each token, list its CSS variable, observed values, and usage locations. Ask the user to confirm semantics when needed.
 
-Звір з базовим переліком:
-Button, Input, Textarea, Select, Checkbox, Radio, Toggle, Label,
-Link, IconButton, Tab, BreadcrumbItem, Badge, Avatar, Tag, Icon,
-Divider, Skeleton, Spinner, ProgressBar, Tooltip, EmptyState, Image
+In design-system/COMPONENTS.md, create a table with: Name, Level, Existing variants, Hardcoded values to replace, Usage, and Dependencies.
 
-## Step 4 — Generate System Files
+## Step 5 — Write docs/AUDIT-REPORT.md
 
-### design-system/TOKENS.md
-Запропонуй токени на основі знайдених хардкодів.
-Для кожного: CSS змінна + знайдені значення + де використовується.
-Запитай користувача щодо семантики (напр., "Який з цих 5 відтінків синього зробити головним --color-primary?").
-
-### design-system/COMPONENTS.md
-Таблиця компонентів:
-| Назва | Рівень | Поточні variants | Хардкоди для заміни | Де використовується | Залежності |
-
-## Step 5 — Issues Report
-
-Збережи у `docs/AUDIT-REPORT.md`:
-```markdown
+~~~markdown
 # Audit Report
 
-## Style Drift (різні значення для одного й того ж)
-| Що | Знайдені значення | Рекомендований токен |
+## Style drift
+| Element | Values found | Suggested token |
 
-## Топ-10 хардкодів для термінової заміни
-| Значення | Кількість входжень | Файли |
+## Top 10 hardcoded values to replace
+| Value | Occurrences | Files |
 
-## Відсутні компоненти (є в базовому переліку але нема в коді)
-- [список]
+## Missing baseline components
+- [list]
 
-## Storybook-First Refactoring Plan
-Рекомендована послідовність:
-1. Спочатку токени (colors.css, spacing.css)
-2. Атоми з найбільшою кількістю входжень
-3. Молекули
-4. Сторінки
-```
+## Storybook-first refactoring plan
+1. Tokens, starting with colors.css and spacing.css
+2. Atoms with the most occurrences
+3. Molecules
+4. Pages
+~~~
 
-## Step 6 — Summary
+## Step 6 — Summarize
 
-```
-✅ Audit завершено
-
-Знайдено:
-- [N] унікальних кольорів → [N] токенів
-- [N] spacing значень → [N] токенів
-- [N] компонентів ([N] атомів, [N] молекул, [N] організмів)
-- [N] місць style drift
-
-Файли збережено:
-- design-system/TOKENS.md
-- design-system/COMPONENTS.md
-- docs/AUDIT-REPORT.md
-
-Наступний крок:
-Переглянь TOKENS.md, скоригуй значення якщо потрібно,
-потім запусти /atomic-refactor для поступового рефакторингу
-```
+Report counts for unique colors, spacing values, components by level, and style-drift cases. List generated files and suggest reviewing TOKENS.md before running /atomic-refactor.

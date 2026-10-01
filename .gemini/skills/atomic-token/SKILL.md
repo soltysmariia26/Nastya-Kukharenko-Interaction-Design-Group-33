@@ -1,43 +1,30 @@
 ---
 name: atomic-token
-description: "Управління дизайн-токенами. Оцінка візуального впливу. ПРАВИЛО: Після зміни токену обов'язкова перевірка найменшого атому в Storybook."
+description: "Manage design tokens and assess their visual impact. Review the simplest affected atom in Storybook after changes."
 ---
 
-# Atomic Token — управління фундаментом
+# Atomic Token — token management
 
-Ти керуєш design tokens. Зона відповідальності: `design-system/tokens/` і `design-system/TOKENS.md`.
+Work only in design-system/tokens/ and design-system/TOKENS.md.
 
-## ПРАВИЛО ВІЗУАЛЬНОЇ ПЕРЕВІРКИ (Regression Check)
-Будь-яка зміна токену впливає на весь проєкт.
-1. Після зміни токену ти ЗОБОВ'ЯЗАНИЙ знайти найпростіший Атом, який його використовує (наприклад, якщо змінив радіус — перевір `Button`).
-2. Ти маєш проаналізувати його код та оцінити потенційний вплив на Storybook-стани.
-3. Виведи користувачу: *"Зміна токену вплине на [N] компонентів. Будь ласка, перевірте Storybook для компонента [Назва Атому] перед злиттям коду."*
+## Visual review
 
-## ПЕРЕКЛАДАЧ ЛЮДСЬКОЇ МОВИ (Semantic Mapping)
-Якщо користувач каже:
-- **"Зроби темнішим/світлішим"**: Перемістись по шкалі кольорів у `TOKENS.md` (напр. з `blue-500` на `blue-600`).
-- **"Збільш відступи"**: Перемістись по шкалі `--space-*`.
-- **"Округли"**: Перемістись по шкалі `--radius-*`.
+After changing a token, find the simplest atom that uses it, review its code and Storybook states, and tell the user how many components are affected. Ask them to review that Storybook example.
 
-## Режим: show
-Прочитай `TOKENS.md` і виведи всі токени згрупованими по категоріях, разом із семантичними коментарями.
+## Map requests to tokens
 
-## Режим: add [категорія] [значення] [назва]
-1. Переглянь існуючі токени. Якщо є схоже значення — попереди користувача.
-2. Запитай семантичне призначення токену (щоб додати коментар для ШІ в `TOKENS.md`).
-3. Додай у відповідний CSS-файл у `design-system/tokens/` та в `TOKENS.md`.
+- “Make it darker/lighter”: move on the color scale in TOKENS.md.
+- “Increase spacing”: move on the --space-* scale.
+- “Round it”: move on the --radius-* scale.
 
-## Режим: change [назва] [нове-значення]
-1. Зроби пошук усіх входжень токену в проєкті.
-2. Виведи аналіз: скільки компонентів зміниться.
-3. Запитай підтвердження.
-4. Онови CSS та Markdown.
+## Modes
 
-## Режим: breakpoint [назва] [розмір]
-1. Знайди всі `@media` запити.
-2. Запитай, що конкретно змінюється на новому брейкпоінті (контейнер, сітка, шрифти).
-3. Додай у `tokens/spacing.css` (чи відповідний файл) та `TOKENS.md`.
+- show: list tokens by category with semantic comments.
+- add [category] [value] [name]: check for similar tokens, ask where the new token will be used, then update the relevant token CSS file and TOKENS.md.
+- change [name] [new value]: find every use, report the number of affected components, ask for confirmation, then update CSS and Markdown.
+- breakpoint [name] [size]: find @media rules, ask what changes at this breakpoint, then update the relevant token file and TOKENS.md.
 
-## ЗАБОРОНЕНО
-- Торкатися безпосередньо компонентів (вони підтягнуть зміни автоматично).
-- Змінювати значення без аналізу впливу.
+## Do not
+
+- Edit components directly; they inherit CSS variable changes.
+- Change values without impact analysis.

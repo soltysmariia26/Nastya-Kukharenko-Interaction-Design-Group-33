@@ -1,90 +1,38 @@
 ---
 name: atomic-init
-description: "Ініціалізація Atomic Design системи. ПРАВИЛО: Побудова структури з урахуванням Storybook та токенів. Створення базових документів та ієрархії файлів."
+description: "Initialize an Atomic Design system with tokens, components, user flows, and Storybook support."
 ---
 
-# Atomic Init — старт з нуля
+# Atomic Init — start from scratch
 
-Ти запускаєш повний Atomic Design pipeline для нового проєкту. Твоя мета — підготувати фундамент, на якому розробники та ШІ зможуть будувати компоненти без хардкоду.
+Prepare a foundation for a new project without hardcoded styles.
 
-## Вхідні дані
-Вхідні дані містять або опис продукту, або шлях до файлу з документацією.
-Якщо даних немає — запитай: "Опиши продукт: що це, хто користувачі, які основні дії вони виконують?"
+## Input
 
-## Крок 1 — Аналіз і USER-FLOWS.md
-Прочитай вхідні дані. Сформуй `docs/USER-FLOWS.md`:
-```markdown
-# User Flows
+Use the product description or documentation path provided. If neither is given, ask what the product does, who uses it, and what their main actions are.
 
-## [Назва флоу]
-- Старт: [звідки]
-- Кроки: [1→2→3]
-- Кінець: [результат]
-- Тригери переходу: [що запускає наступний крок]
+## 1. Create docs/USER-FLOWS.md
 
-## Екрани
-### [Назва екрану]
-- Мета: [що тут відбувається]
-- Дії користувача: [що він може робити]
-- Дані: [що показується / вводиться]
-- Стани: loading / empty / filled / error / success
-```
+Describe each flow's start, steps, outcome, and transition triggers. List each screen's goal, user actions, data, and states: loading, empty, filled, error, success.
 
-## Крок 2 — COMPONENTS.md (інвентаризація)
-На основі USER-FLOWS.md виведи всі UI-елементи. Збережи у `design-system/COMPONENTS.md`:
-```markdown
-# Components Registry
+## 2. Create design-system/COMPONENTS.md
 
-## Atoms
-| Назва | Variants | States | Де використовується | Залежності |
-|-------|----------|--------|---------------------|------------|
-| Button | primary, secondary | default, hover | Header, Form | None |
+Inventory UI elements from the flows and group them into atoms, molecules, and organisms. Include variants, states, usage, and dependencies. Compare against baseline elements such as Button, Input, Textarea, Select, Checkbox, Radio, Toggle, Label, Link, IconButton, Tab, Badge, Avatar, Icon, Divider, Spinner, Tooltip, and EmptyState.
 
-## Molecules
-...
-## Organisms
-...
-```
-Звір з базовим переліком: Button, Input, Textarea, Select, Checkbox, Radio, Toggle, Label, Link, IconButton, Tab, BreadcrumbItem, Badge, Avatar, Tag, Icon, Divider, Skeleton, Spinner, ProgressBar, Tooltip, EmptyState, Image.
+## 3. Create design-system/TOKENS.md
 
-## Крок 3 — TOKENS.md
-Запитай дизайнера: "Є мудборд або референс?"
-Якщо є — проаналізуй. Якщо немає — запропонуй стартові значення.
-Збережи у `design-system/TOKENS.md`. Додай коментарі до токенів, щоб ШІ міг розуміти "людську мову":
-```markdown
-# Design Tokens
-## Colors
---color-primary: #0055ff /* Головний синій бренд-колір. Використовуй для запитів "зроби синім" */
---color-secondary: #e2e8f0 /* Допоміжний сірий */
+Ask whether a mood board or reference is available. Analyze it if provided; otherwise propose starter values. Add short semantic comments so requests such as “make it blue” map to the right token.
 
-## Spacing (Шкала відступів для запитів "більше/менше повітря")
---space-1: 4px
---space-2: 8px
---space-4: 16px
-...
-```
+Include color, spacing, typography, shape, grid, and motion tokens as needed.
 
-## Крок 4 — Файлова структура (Encapsulation)
-Створи базову структуру для системи:
-```bash
-mkdir -p design-system/tokens
-mkdir -p design-system/atoms
-mkdir -p design-system/molecules
-mkdir -p design-system/organisms
-mkdir -p design-system/templates
-mkdir -p design-system/pages
-mkdir -p docs
-```
-- Створи `design-system/tokens/index.css` для експорту токенів.
-- Створи порожній `design-system/index.js` для експорту всіх компонентів.
-- Створи порожній `design-system/index.css` для імпорту CSS всіх компонентів.
+## 4. Create the structure
 
-## Крок 5 — Storybook Setup (SDD)
-Переконайся, що проєкт готовий до Storybook-Driven Development. Якщо конфігурації немає, запропонуй або створи базову структуру для інтеграції Storybook.
+Create design-system/tokens, atoms, molecules, organisms, templates, pages, and docs. Add tokens/index.css, index.js, and index.css for token imports and component exports.
 
-## Крок 6 — Підсумок
-Виведи звіт:
-- Створено файли (TOKENS.md, COMPONENTS.md, USER-FLOWS.md).
-- Створено папки.
-- Поясни користувачу: *"Система готова. Тепер ви можете просити мене 'зробити більшим/синішим', і я буду використовувати токени."*
-Наступний крок: запропонуй `/atomic-component create atom Button`.
+## 5. Set up Storybook
+
+Check whether Storybook is configured. If not, suggest or create a basic integration structure.
+
+## 6. Summarize
+
+List generated files and directories, then suggest /atomic-component create atom Button.

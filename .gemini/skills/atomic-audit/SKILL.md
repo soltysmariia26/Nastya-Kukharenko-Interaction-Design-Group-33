@@ -1,50 +1,37 @@
 ---
 name: atomic-audit
-description: "Аудит існуючого коду. ПРАВИЛО: Пошук компонентів для виносу в Storybook. Екстракція хардкодів та формування системи."
+description: "Audit existing code for components, hardcoded styles, and style drift; draft a design system."
 ---
 
-# Atomic Audit — екстракція системи з існуючого коду
+# Atomic Audit — extract a system from existing code
 
-Ти аналізуєш існуючий код і витягуєш з нього дизайн-систему, щоб перейти на використання токенів.
+Analyze the codebase and derive tokens and components.
 
-## Вхідні дані
-Шлях до папки (якщо порожній — використовуй поточну директорію).
+## Input
 
-## Крок 1 — Сканування файлів
-Знайди всі CSS/SCSS/JSX/TSX/HTML файли. Прочитай їх. Збери повний список місць, де є стилі або компоненти.
+Use the given directory, or the current directory if none is provided.
 
-## Крок 2 — Витяг хардкодів (TOKENS-DRAFT)
-Використовуй пошук (через `grep_search` або подібні інструменти), щоб знайти:
-- **Кольори:** всі `#hex`, `rgb()`, `rgba()`, `hsl()`.
-- **Відступи:** значення `padding`, `margin`, `gap` у пікселях або ремах.
-- **Розміри:** `border-radius`, `font-size`.
-- **Style Drift:** Знайди місця, де однакові концептуально елементи мають різні значення (наприклад, кнопки з радіусом 4px і 5px).
+## 1. Scan files
 
-## Крок 3 — Інвентаризація компонентів
-Знайди всі UI-елементи, що повторюються 2+ рази. Класифікуй їх на Атоми, Молекули, Організми.
-Звір з базовим переліком (Button, Input, Card тощо).
+Find and read CSS, SCSS, JSX, TSX, and HTML files. List files containing styles or components.
 
-## Крок 4 — Генерація файлів системи
-- **design-system/TOKENS.md:** Запропонуй токени на основі знайдених хардкодів. Для кожного: CSS змінна + знайдені значення + де використовується. Запитай користувача щодо семантики (напр., "Який з цих 5 відтінків синього зробити головним --color-primary?").
-- **design-system/COMPONENTS.md:** Створи таблицю: | Назва | Рівень | Поточні variants | Хардкоди для заміни | Де використовується |.
+## 2. Extract hardcoded values
 
-## Крок 5 — Звіт і План Storybook
-Створи `docs/AUDIT-REPORT.md`:
-```markdown
-# Audit Report
+Find colors (hex, rgb(), rgba(), hsl()), spacing (padding, margin, gap), sizes (border-radius, font-size), and style drift between equivalent elements.
 
-## Style Drift
-| Що | Знайдені значення | Рекомендований токен |
+## 3. Inventory components
 
-## Топ хардкоди
-| Значення | Кількість |
+Find UI elements repeated at least twice. Classify each as an atom, molecule, or organism. Compare against baseline components such as Button, Input, and Card.
 
-## План Storybook-First рефакторингу
-Які компоненти потребують виносу в Storybook у першу чергу:
-1. Спочатку Токени.
-2. [Список Атомів].
-3. [Список Молекул].
-```
+## 4. Draft system files
 
-## Крок 6 — Підсумок
-Виведи статистику: скільки кольорів і компонентів знайдено. Запропонуй запустити `/atomic-refactor`.
+- design-system/TOKENS.md: propose CSS variables from observed values, with usage locations. Ask the user to confirm token semantics when needed.
+- design-system/COMPONENTS.md: table of name, level, variants, hardcoded values to replace, usage, and dependencies.
+
+## 5. Write docs/AUDIT-REPORT.md
+
+Include style drift, the most common hardcoded values, missing baseline components, and a Storybook-first refactoring plan ordered as tokens, atoms, molecules, then pages.
+
+## 6. Summarize
+
+Report counts of colors and components. List generated files and suggest /atomic-refactor.
