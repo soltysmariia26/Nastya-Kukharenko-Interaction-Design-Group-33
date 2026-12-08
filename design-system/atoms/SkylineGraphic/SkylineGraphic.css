@@ -1,0 +1,14 @@
+.ds-skyline {
+  display: block;
+  width: 100%;
+  height: var(--space-16);
+  color: var(--color-bg-card);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .ds-skyline {
+    height: var(--space-20);
+  }
+}

@@ -1,0 +1,35 @@
+.ds-why {
+  background-color: var(--color-bg-midnight);
+  padding: var(--space-16) var(--space-4);
+}
+
+.ds-why__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.ds-why .ds-why__kicker,
+.ds-why .ds-why__title {
+  text-align: center;
+}
+
+.ds-why .ds-why__title {
+  max-width: 24ch;
+  margin: 0 auto var(--space-12);
+}
+
+.ds-why__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .ds-why {
+    padding: var(--space-20) var(--space-8);
+  }
+
+  .ds-why__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

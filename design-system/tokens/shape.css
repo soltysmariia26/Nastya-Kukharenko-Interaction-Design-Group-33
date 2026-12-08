@@ -1,0 +1,26 @@
+:root {
+  /* Radius */
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-width-sm: 1px;
+  --border-width-md: 1.5px;
+  --border-width-lg: 2px;
+
+  /* Shadows & Glows */
+  --shadow-sm: 0 2px 6px rgba(13, 1, 24, 0.25);
+  --shadow-md: 0 8px 20px rgba(13, 1, 24, 0.35);
+  --shadow-lg: 0 18px 40px rgba(13, 1, 24, 0.45);
+  --shadow-xl: 0 28px 64px rgba(10, 1, 20, 0.58);
+  --shadow-cta: 0 10px 26px rgba(255, 0, 140, 0.36);
+  --shadow-cta-hover: 0 14px 32px rgba(255, 0, 140, 0.52);
+  --shadow-badge-glow: 0 0 22px rgba(255, 0, 140, 0.35), inset 0 0 12px rgba(255, 0, 140, 0.14);
+  --shadow-book: 0 22px 36px -8px rgba(10, 1, 22, 0.65);
+  --shadow-text-cover: 0 2px 10px rgba(10, 1, 20, 0.88);
+}

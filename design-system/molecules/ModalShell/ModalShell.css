@@ -1,0 +1,95 @@
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-color: var(--color-bg-overlay);
+  backdrop-filter: blur(8px);
+}
+
+.ds-modal-backdrop[hidden] {
+  display: none;
+}
+
+.ds-modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  border: var(--border-width-lg) solid var(--color-primary);
+  box-shadow: var(--shadow-xl);
+}
+
+.ds-modal--dark {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+.ds-modal--light {
+  background-color: var(--color-bg-light-card);
+  color: var(--color-text-dark);
+}
+
+.ds-modal__close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+  border: 0;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-modal__close:hover {
+  background-color: var(--color-primary-hover);
+  transform: scale(1.06);
+}
+
+.ds-modal__close:focus-visible {
+  outline: var(--border-width-lg) solid var(--color-accent-bright);
+  outline-offset: var(--space-1);
+}
+
+.ds-modal__kicker {
+  margin: 0 0 var(--space-2);
+  padding-right: var(--space-10);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+}
+
+.ds-modal__title {
+  margin: 0 0 var(--space-2);
+  padding-right: var(--space-10);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-tight);
+}
+
+.ds-modal__body {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.ds-modal__footer {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}

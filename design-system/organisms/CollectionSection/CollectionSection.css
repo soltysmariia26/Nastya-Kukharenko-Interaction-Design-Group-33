@@ -1,0 +1,189 @@
+.ds-collection {
+  padding: var(--space-16) var(--space-4);
+  background-color: var(--color-bg-page);
+}
+
+.ds-collection__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.ds-collection__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-10);
+}
+
+.ds-collection__note {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.ds-collection__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.ds-boxset {
+  background: var(--gradient-boxset);
+  border: var(--border-width-sm) solid var(--color-border-hover);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+}
+
+.ds-boxset__visual {
+  width: 100%;
+  max-width: 340px;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-xl);
+  border: var(--border-width-sm) solid var(--color-border);
+  background-color: var(--color-surface-glass);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.ds-boxset__spines {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.ds-boxset__spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  border: var(--border-width-sm) solid var(--color-border-strong-light);
+  box-shadow: var(--shadow-md);
+}
+
+.ds-boxset__spine--1 {
+  height: 112px;
+  background-color: var(--color-bg-card);
+}
+
+.ds-boxset__spine--2 {
+  height: 124px;
+  background-color: var(--color-accent-plum);
+}
+
+.ds-boxset__spine--3 {
+  height: 98px;
+  background-color: var(--color-primary);
+}
+
+.ds-boxset__pill {
+  margin-bottom: var(--space-4);
+}
+
+.ds-boxset__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+  max-width: 24ch;
+}
+
+.ds-boxset__title-accent {
+  color: var(--color-accent-lavender);
+}
+
+.ds-boxset__subtitle {
+  margin: 0 0 var(--space-6);
+  max-width: 62ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.ds-boxset__perks {
+  list-style: none;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  width: 100%;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3) var(--space-6);
+  text-align: left;
+}
+
+.ds-boxset__perk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.ds-boxset__check {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-boxset__footer {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .ds-collection {
+    padding: var(--space-20) var(--space-8);
+  }
+
+  .ds-collection__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .ds-collection__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-boxset {
+    padding: var(--space-12) var(--space-10);
+  }
+
+  .ds-boxset__perks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-boxset__footer {
+    flex-direction: row;
+    text-align: left;
+  }
+}

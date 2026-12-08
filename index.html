@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Місто вітрів — Колекційна трилогія Ліз Томфорд | Українське видання</title>
+  <meta
+    name="description"
+    content="Офіційне українське колекційне видання трилогії «Місто вітрів» Ліз Томфорд: Вище неба, Правильне рішення, Спіймана та подарунковий бокс-сет."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./app.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="ds-header">
+    <div class="ds-header__inner">
+      <a href="#top" class="ds-header__brand">
+        <span class="ds-header__logo-mark" data-icon="plane" data-size="sm" aria-hidden="true"></span>
+        <span class="ds-header__brand-text">
+          <span class="ds-header__title">МІСТО ВІТРІВ</span>
+          <span class="ds-header__subtitle">LIZ TOMFORDE • CHICAGO</span>
+        </span>
+      </a>
+
+      <nav class="ds-header__nav" id="main-nav" aria-label="Головна навігація">
+        <a href="#why" class="ds-header__link">Про серію</a>
+        <a href="#collection" class="ds-header__link">Книги та сет</a>
+        <a href="#atmosphere" class="ds-header__link">Атмосфера</a>
+        <a href="#reviews" class="ds-header__link">Відгуки</a>
+      </nav>
+
+      <div class="ds-header__actions">
+        <button
+          type="button"
+          class="ds-header__cart-btn"
+          id="open-cart-btn"
+          aria-label="Відкрити кошик"
+        >
+          <span data-icon="cart" data-size="sm"></span>
+          <span>Кошик</span>
+          <span class="ds-header__cart-count" id="cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="ds-header__menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Відкрити меню"
+        >
+          <span data-icon="menu" data-size="md"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="ds-hero" id="top">
+      <div class="ds-hero__inner">
+        <span class="ds-badge ds-badge--glow">
+          <span class="ds-badge__text">Світовий бестселер BookTok • Українське видання</span>
+        </span>
+
+        <h1 class="ds-hero__title">
+          Історії, від яких перехоплює подих на висоті
+          <span class="ds-hero__title-accent">10000 метрів</span>
+        </h1>
+
+        <p class="ds-hero__subtitle">
+          Колекційна лінійка з трьох чуттєвих романів <strong>Ліз Томфорд</strong> про
+          кохання, великий спорт і нічні рейси над вогнями Чикаго, що починається з головного
+          хіта <span class="ds-hero__subtitle-accent">«Вище неба»</span>
+        </p>
+
+        <ul class="ds-hero__meta">
+          <li class="ds-hero__meta-item">
+            <span class="ds-hero__meta-icon" data-icon="plane" data-size="sm"></span>
+            <span>Рейс ORD → LOVE</span>
+          </li>
+          <li class="ds-hero__meta-item">
+            <span class="ds-hero__meta-icon" data-icon="book" data-size="sm"></span>
+            <span>3 колекційні томи</span>
+          </li>
+          <li class="ds-hero__meta-item">
+            <span class="ds-hero__meta-icon" data-icon="sparkles" data-size="sm"></span>
+            <span>Soft-touch обкладинка</span>
+          </li>
+        </ul>
+
+        <div class="ds-hero__ctas">
+          <a href="#collection" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--pill">
+            Обрати книгу або сет
+          </a>
+          <button
+            type="button"
+            class="ds-btn ds-btn--secondary ds-btn--lg ds-btn--pill"
+            id="open-excerpt-btn"
+          >
+            <span class="ds-btn__icon" data-icon="feather" data-size="sm"></span>
+            <span class="ds-btn__label">Читати уривок</span>
+          </button>
+        </div>
+
+        <div class="ds-hero__covers" aria-label="Книги трилогії «Місто вітрів»">
+          <div class="ds-book-cover ds-book-cover--md ds-book-cover--tilt-left">
+            <img src="./assets/covers/mile-high.jpg" alt="Обкладинка книги «Вище неба» — Ліз Томфорд" class="ds-book-cover__img" />
+            <div class="ds-book-cover__scrim" aria-hidden="true"></div>
+            <div class="ds-book-cover__spine" aria-hidden="true"></div>
+            <div class="ds-book-cover__overlay">
+              <span class="ds-book-cover__title">Вище неба</span>
+              <span class="ds-book-cover__author">Ліз Томфорд</span>
+            </div>
+          </div>
+
+          <div class="ds-book-cover ds-book-cover--lg ds-book-cover--tilt-center">
+            <img src="./assets/covers/right-move.jpg" alt="Обкладинка книги «Правильне рішення» — Ліз Томфорд" class="ds-book-cover__img" />
+            <div class="ds-book-cover__scrim" aria-hidden="true"></div>
+            <div class="ds-book-cover__spine" aria-hidden="true"></div>
+            <div class="ds-book-cover__overlay">
+              <span class="ds-book-cover__title">Правильне рішення</span>
+              <span class="ds-book-cover__author">Ліз Томфорд</span>
+            </div>
+          </div>
+
+          <div class="ds-book-cover ds-book-cover--md ds-book-cover--tilt-right">
+            <img src="./assets/covers/caught-up.jpg" alt="Обкладинка книги «Спіймана» — Ліз Томфорд" class="ds-book-cover__img" />
+            <div class="ds-book-cover__scrim" aria-hidden="true"></div>
+            <div class="ds-book-cover__spine" aria-hidden="true"></div>
+            <div class="ds-book-cover__overlay">
+              <span class="ds-book-cover__title">Спіймана</span>
+              <span class="ds-book-cover__author">Ліз Томфорд</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-hero__skyline" id="skyline-slot"></div>
+    </section>
+
+    <!-- Section 2: Why the Trilogy Conquered the World -->
+    <section class="ds-why" id="why">
+      <div class="ds-why__inner">
+        <p class="ds-section-kicker ds-why__kicker">Феномен сучасної романтики</p>
+        <h2 class="ds-section-title ds-why__title">Чому трилогія «Місто вітрів» підкорила світ</h2>
+
+        <div class="ds-why__grid">
+          <article class="ds-feature-card">
+            <header class="ds-feature-card__header">
+              <span class="ds-feature-card__icon ds-feature-card__icon--pink" data-icon="flame" data-size="md"></span>
+              <h3 class="ds-feature-card__title">Хімія на межі можливого</h3>
+            </header>
+            <p class="ds-feature-card__desc">
+              Улюблені книжкові тропи: від ненависті до кохання, фейкові стосунки, вимушене
+              співжиття та зворушлива лінія батька-одинака.
+            </p>
+          </article>
+
+          <article class="ds-feature-card">
+            <header class="ds-feature-card__header">
+              <span class="ds-feature-card__icon ds-feature-card__icon--lavender" data-icon="building" data-size="md"></span>
+              <h3 class="ds-feature-card__title">Атмосфера Чикаго та спорту</h3>
+            </header>
+            <p class="ds-feature-card__desc">
+              Ревіння стадіонів НХЛ, НБА та бейсбольної ліги, напруга вирішальних матчів і нічні
+              рейси приватним джетом над вогнями мегаполіса.
+            </p>
+          </article>
+
+          <article class="ds-feature-card">
+            <header class="ds-feature-card__header">
+              <span class="ds-feature-card__icon ds-feature-card__icon--pink" data-icon="gem" data-size="md"></span>
+              <h3 class="ds-feature-card__title">Колекційне видання</h3>
+            </header>
+            <p class="ds-feature-card__desc">
+              Тверда палітурка з матовою soft-touch ламінацією, фольгованим тисненням,
+              ілюстрованими форзацами та дизайнерською закладкою в кожній книзі.
+            </p>
+          </article>
+
+          <article class="ds-feature-card">
+            <header class="ds-feature-card__header">
+              <span class="ds-feature-card__icon ds-feature-card__icon--lavender" data-icon="heart" data-size="md"></span>
+              <h3 class="ds-feature-card__title">Глибока психологія героїв</h3>
+            </header>
+            <p class="ds-feature-card__desc">
+              Сильні, самодостатні жіночі персонажі та чоловіки, які вчаться довіряти, долати
+              внутрішні страхи й кохати по-справжньому.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 & 4: Collection + Collector's Box-Set -->
+    <section class="ds-collection" id="collection">
+      <div class="ds-collection__inner">
+        <div class="ds-collection__header">
+          <div>
+            <p class="ds-section-kicker">Колекція «Місто вітрів»</p>
+            <h2 class="ds-section-title">Оберіть свою історію або всю серію</h2>
+          </div>
+          <p class="ds-collection__note">
+            Замовляйте окремі томи або заощаджуйте на повному подарунковому бокс-сеті.
+            Безкоштовна доставка Новою Поштою від 1 000 грн.
+          </p>
+        </div>
+
+        <div class="ds-collection__grid" id="books-grid">
+          <!-- Book cards rendered cleanly from catalog data in app.js -->
+        </div>
+
+        <article class="ds-boxset">
+          <div class="ds-boxset__visual">
+            <span class="ds-badge ds-badge--benefit">Вигода 10%+ • подарунок</span>
+            <div class="ds-boxset__spines" aria-hidden="true">
+              <span class="ds-boxset__spine ds-boxset__spine--1">Вище неба</span>
+              <span class="ds-boxset__spine ds-boxset__spine--2">Правильне рішення</span>
+              <span class="ds-boxset__spine ds-boxset__spine--3">Спіймана</span>
+            </div>
+          </div>
+
+          <div class="ds-boxset__pill">
+            <span class="ds-badge ds-badge--benefit">
+              <span class="ds-badge__text">Лімітований подарунковий набір</span>
+              <span class="ds-badge__icon" data-icon="gift" data-size="sm"></span>
+            </span>
+          </div>
+
+          <h3 class="ds-boxset__title">
+            Колекційний бокс-сет: Уся трилогія
+            <span class="ds-boxset__title-accent">«Місто вітрів»</span>
+          </h3>
+
+          <p class="ds-boxset__subtitle">
+            Ідеальний подарунок для себе або близької людини. У фірмовому футлярі з
+            рожево-лавандовим тисненням ви отримаєте всі три романи серії та ексклюзивні
+            колекційні бонуси, недоступні окремо:
+          </p>
+
+          <ul class="ds-boxset__perks">
+            <li class="ds-boxset__perk">
+              <span class="ds-boxset__check" data-icon="check" data-size="sm" aria-hidden="true"></span>
+              <span>3 книги в твердій палітурці</span>
+            </li>
+            <li class="ds-boxset__perk">
+              <span class="ds-boxset__check" data-icon="check" data-size="sm" aria-hidden="true"></span>
+              <span>Закладка-квиток Chicago–Anywhere</span>
+            </li>
+            <li class="ds-boxset__perk">
+              <span class="ds-boxset__check" data-icon="check" data-size="sm" aria-hidden="true"></span>
+              <span>Тематичний стікерпак «Windy City»</span>
+            </li>
+            <li class="ds-boxset__perk">
+              <span class="ds-boxset__check" data-icon="check" data-size="sm" aria-hidden="true"></span>
+              <span>Безкоштовна доставка Новою Поштою</span>
+            </li>
+          </ul>
+
+          <div class="ds-boxset__footer">
+            <div class="ds-price ds-price--lg">
+              <div class="ds-price__row">
+                <span class="ds-price__current">1 190 грн</span>
+              </div>
+              <span class="ds-price__old">1 320 грн</span>
+              <span class="ds-price__caption">Безкоштовна доставка включена у вартість</span>
+            </div>
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg" id="order-boxset-btn">
+              ЗАМОВИТИ БОКС-СЕТ
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Atmosphere & Soundtrack Player -->
+    <section class="ds-atmosphere" id="atmosphere">
+      <div class="ds-atmosphere__inner">
+        <p class="ds-atmosphere__kicker">Путівник читача</p>
+        <h2 class="ds-atmosphere__title">
+          Як зануритись в атмосферу
+          <span class="ds-atmosphere__title-accent">«Міста вітрів»</span>
+        </h2>
+        <p class="ds-atmosphere__subtitle">
+          Ми створили особливий ритуал читання, щоб кожна сторінка звучала як саундтрек нічного
+          польоту над озером Мічиган.
+        </p>
+
+        <article class="ds-route-card">
+          <header class="ds-route-card__header">
+            <span class="ds-route-card__icon" data-icon="route" data-size="md" aria-hidden="true"></span>
+            <h3 class="ds-route-card__title">Рекомендований маршрут читання</h3>
+          </header>
+          <ol class="ds-route-card__list">
+            <li class="ds-route-card__item">
+              <span class="ds-route-card__num">1</span>
+              <div>
+                <h4 class="ds-route-card__step-title">Почніть із «Вище неба» (Mile High)</h4>
+                <p class="ds-route-card__step-desc">
+                  Знайомство зі всесвітом: приватні перельоти, хокейна пристрасть та перша зустріч із
+                  героями майбутніх томів.
+                </p>
+              </div>
+            </li>
+            <li class="ds-route-card__item">
+              <span class="ds-route-card__num">2</span>
+              <div>
+                <h4 class="ds-route-card__step-title">Продовжуйте з «Правильним рішенням» (The Right Move)</h4>
+                <p class="ds-route-card__step-desc">
+                  Історія Раяна — брата найкращої подруги Стіві. Більш повільний, глибокий і
+                  неймовірно ніжний slow-burn.
+                </p>
+              </div>
+            </li>
+            <li class="ds-route-card__item">
+              <span class="ds-route-card__num">3</span>
+              <div>
+                <h4 class="ds-route-card__step-title">Завершуйте трилогію з «Спіймана» (Caught Up)</h4>
+                <p class="ds-route-card__step-desc">
+                  Тепла літня історія найкращого друга Зандерса, яка об’єднує всіх улюблених героїв
+                  разом.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <aside class="ds-tip-banner">
+          <span class="ds-tip-banner__icon" data-icon="coffee" data-size="md" aria-hidden="true"></span>
+          <div>
+            <p class="ds-tip-banner__kicker">Порада для ідеального вечора</p>
+            <p class="ds-tip-banner__headline">
+              Увімкніть приглушене світло, заваріть вишнево-мигдальний чай і переведіть телефон у «Авіарежим»
+            </p>
+            <p class="ds-tip-banner__sub">
+              Використовуйте колекційну закладку-квиток, щоб відмічати улюблені цитати.
+            </p>
+          </div>
+        </aside>
+
+        <article class="ds-player" aria-label="Музичний плеєр трилогії">
+          <div class="ds-player__top">
+            <div>
+              <p class="ds-player__kicker">Офіційний вайб-плейлист</p>
+              <h3 class="ds-player__title">Саундтрек трилогії</h3>
+            </div>
+            <div class="ds-player__dots" aria-hidden="true">
+              <span class="ds-player__dot ds-player__dot--pink"></span>
+              <span class="ds-player__dot ds-player__dot--lavender"></span>
+              <span class="ds-player__dot ds-player__dot--gold"></span>
+            </div>
+          </div>
+
+          <div class="ds-player__now">
+            <div class="ds-player__now-row">
+              <button
+                type="button"
+                class="ds-player__play-btn"
+                id="player-toggle-btn"
+                aria-label="Відтворити трек"
+              >
+                <span data-icon="play" data-size="md" data-filled="true"></span>
+              </button>
+              <div>
+                <p class="ds-player__book" id="player-book-label">Для книги «Вище неба»</p>
+                <p class="ds-player__track" id="player-track-title">Midnight Flight Over Chicago</p>
+                <p class="ds-player__mood" id="player-track-mood">Чуттєвий нічний R&B та шум турбін</p>
+              </div>
+            </div>
+
+            <div class="ds-player__progress-wrap">
+              <div
+                class="ds-player__progress-bar"
+                id="player-progress-bar"
+                role="slider"
+                tabindex="0"
+                aria-label="Прогрес треку"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="6"
+              >
+                <span class="ds-player__progress-fill" id="player-progress-fill"></span>
+              </div>
+              <div class="ds-player__times">
+                <span id="player-time-current">00:13</span>
+                <span id="player-time-total">03:42</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-player__tracks" id="player-tracks">
+            <!-- Populated by app.js -->
+          </div>
+        </article>
+
+        <p class="ds-atmosphere__caption">
+          Натисніть Play, щоб увімкнути атмосферний ембієнт під час перегляду сторінки
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 6: Reader Reviews -->
+    <section class="ds-reviews" id="reviews">
+      <div class="ds-reviews__inner">
+        <p class="ds-section-kicker ds-reviews__kicker">Відгуки читачок</p>
+        <h2 class="ds-section-title ds-reviews__title">Що кажуть ті, хто вже побував у Чикаго</h2>
+
+        <div class="ds-reviews__grid">
+          <article class="ds-review-card">
+            <div class="ds-review-card__stars" data-stars="5"></div>
+            <blockquote class="ds-review-card__quote">
+              «Проковтнула "Вище неба" за дві ночі! Хімія між Зандерсом і Стіві просто електризує
+              повітря. А якість українського видання — окреме задоволення: обкладинку не хочеться
+              випускати з рук.»
+            </blockquote>
+            <hr class="ds-divider ds-divider--horizontal ds-divider--light ds-review-card__divider" />
+            <footer class="ds-review-card__author">
+              <span class="ds-review-card__avatar ds-review-card__avatar--1" aria-hidden="true">А</span>
+              <span class="ds-review-card__name">Анастасія Ковальчук</span>
+            </footer>
+          </article>
+
+          <article class="ds-review-card">
+            <div class="ds-review-card__stars" data-stars="5"></div>
+            <blockquote class="ds-review-card__quote">
+              «Замовила одразу бокс-сет усієї трилогії і не пошкодувала жодної секунди. Раян Шей
+              тепер мій головний книжковий краш! Закладка у вигляді квитка на літак — просто ван
+              лав.»
+            </blockquote>
+            <hr class="ds-divider ds-divider--horizontal ds-divider--light ds-review-card__divider" />
+            <footer class="ds-review-card__author">
+              <span class="ds-review-card__avatar ds-review-card__avatar--2" aria-hidden="true">К</span>
+              <span class="ds-review-card__name">Каріна Мельник</span>
+            </footer>
+          </article>
+
+          <article class="ds-review-card">
+            <div class="ds-review-card__stars" data-stars="5"></div>
+            <blockquote class="ds-review-card__quote">
+              «Це не просто легкі романи про спортсменів, а дуже глибокі історії про прийняття себе
+              та підтримку. "Спіймана" розтопила моє серце до сліз розчулення. Чекаю на наступні
+              книги авторки!»
+            </blockquote>
+            <hr class="ds-divider ds-divider--horizontal ds-divider--light ds-review-card__divider" />
+            <footer class="ds-review-card__author">
+              <span class="ds-review-card__avatar ds-review-card__avatar--3" aria-hidden="true">М</span>
+              <span class="ds-review-card__name">Марія Федько</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="ds-footer">
+    <div class="ds-footer__inner">
+      <div>
+        <p class="ds-footer__brand">МІСТО ВІТРІВ • LIZ TOMFORDE</p>
+        <p class="ds-footer__sub">Офіційне українське колекційне видання трилогії</p>
+      </div>
+      <p class="ds-footer__copy">© 2026 Windy City Books Ukraine. Усі права захищено.</p>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal (Dark Variant) -->
+  <div class="ds-modal-backdrop" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden>
+    <div class="ds-modal ds-modal--dark">
+      <button type="button" class="ds-modal__close" data-close-modal="book-modal" aria-label="Закрити вікно">
+        <span data-icon="close" data-size="sm"></span>
+      </button>
+      <p class="ds-modal__kicker" id="book-modal-kicker"></p>
+      <h2 class="ds-modal__title" id="book-modal-title"></h2>
+      <div class="ds-modal__body">
+        <p class="ds-detail-heroes" id="book-modal-heroes"></p>
+        <div class="ds-detail-tags" id="book-modal-tags"></div>
+        <p class="ds-detail-synopsis" id="book-modal-synopsis"></p>
+        <div class="ds-detail-specs">
+          <div>
+            <span class="ds-detail-spec-label">Обсяг видання</span>
+            <span class="ds-detail-spec-value" id="book-modal-pages"></span>
+          </div>
+          <div>
+            <span class="ds-detail-spec-label">Папір</span>
+            <span class="ds-detail-spec-value" id="book-modal-paper"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-modal__footer">
+        <div class="ds-price ds-price--md">
+          <div class="ds-price__row">
+            <span class="ds-price__current" id="book-modal-price">440 грн</span>
+          </div>
+          <span class="ds-price__caption">Готова до відправки сьогодні</span>
+        </div>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--md ds-btn--pill" id="book-modal-add-btn">
+          <span class="ds-btn__icon" data-icon="cart" data-size="sm"></span>
+          <span class="ds-btn__label">В кошик</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample Chapter Excerpt Modal (Light Variant) -->
+  <div class="ds-modal-backdrop" id="excerpt-modal" role="dialog" aria-modal="true" aria-labelledby="excerpt-modal-title" hidden>
+    <div class="ds-modal ds-modal--light">
+      <button type="button" class="ds-modal__close" data-close-modal="excerpt-modal" aria-label="Закрити уривок">
+        <span data-icon="close" data-size="sm"></span>
+      </button>
+      <p class="ds-modal__kicker">Ознайомчий фрагмент • Розділ 1</p>
+      <h2 class="ds-modal__title" id="excerpt-modal-title">Вище неба — Ліз Томфорд</h2>
+      <div class="ds-modal__body ds-excerpt-text">
+        <p>
+          Вогні нічного Чикаго мерехтіли далеко внизу, розсипаючись пурпурово-золотими нитками
+          вздовж темного силуету озера Мічиган. На висоті десяти тисяч метрів час завжди
+          сповільнювався, але сьогодні в салоні приватного джета повітря здавалося
+          наелектризованим до межі.
+        </p>
+        <p>
+          — Ви знову порушуєте правила безпеки, містере Зандерс, — тихо промовила Стіві,
+          поправляючи бейдж бортпровідниці й намагаючись зберегти бездоганно професійний вираз
+          обличчя, хоча серце калатало десь у горлі.
+        </p>
+        <p>
+          Еван Зандерс повільно підвів погляд. У напівтемряві салону його очі блиснули тим самим
+          зухвалим вогником, за який його обожнювали трибуни й ненавиділи тренери суперників.
+        </p>
+        <p class="ds-excerpt-quote">
+          — Правила створені для тих, хто боїться турбулентності, Стіві. А я живу заради неї.
+        </p>
+      </div>
+      <div class="ds-modal__footer ds-modal__footer--end">
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--md ds-btn--pill" id="excerpt-add-btn">
+          <span class="ds-btn__icon" data-icon="cart" data-size="sm"></span>
+          <span class="ds-btn__label">В кошик</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="ds-drawer-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Кошик покупок" hidden>
+    <aside class="ds-drawer">
+      <header class="ds-drawer__header">
+        <h2 class="ds-drawer__title">Ваш кошик</h2>
+        <button type="button" class="ds-drawer__close" id="close-cart-btn" aria-label="Закрити кошик">
+          <span data-icon="close" data-size="sm"></span>
+        </button>
+      </header>
+
+      <div class="ds-drawer__shipping" id="cart-shipping-banner">
+        <span id="cart-shipping-text">Додайте товарів на 1 000 грн для безкоштовної доставки</span>
+        <div class="ds-drawer__shipping-bar">
+          <span class="ds-drawer__shipping-fill" id="cart-shipping-fill"></span>
+        </div>
+      </div>
+
+      <div class="ds-drawer__body" id="cart-body"></div>
+
+      <footer class="ds-drawer__footer" id="cart-footer" hidden>
+        <hr class="ds-divider ds-divider--horizontal" />
+        <div class="ds-drawer__summary">
+          <span>Разом до сплати</span>
+          <strong id="cart-total">0 грн</strong>
+        </div>
+        <form class="ds-drawer__checkout-form" id="checkout-form">
+          <input
+            type="text"
+            class="ds-drawer__input"
+            id="checkout-name"
+            placeholder="Ваше ім’я та прізвище"
+            required
+          />
+          <input
+            type="tel"
+            class="ds-drawer__input"
+            id="checkout-phone"
+            placeholder="+38 (0__) ___-__-__"
+            required
+          />
+          <button type="submit" class="ds-btn ds-btn--primary ds-btn--lg ds-btn--full">
+            Оформити замовлення
+          </button>
+        </form>
+      </footer>
+    </aside>
+  </div>
+
+  <div class="ds-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

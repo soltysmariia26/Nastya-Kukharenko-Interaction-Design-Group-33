@@ -1,0 +1,34 @@
+.ds-reviews {
+  background-color: var(--color-bg-midnight);
+  padding: var(--space-16) var(--space-4);
+}
+
+.ds-reviews__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.ds-reviews .ds-reviews__kicker,
+.ds-reviews .ds-reviews__title {
+  text-align: center;
+}
+
+.ds-reviews .ds-reviews__title {
+  margin: 0 auto var(--space-10);
+}
+
+.ds-reviews__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .ds-reviews {
+    padding: var(--space-20) var(--space-8);
+  }
+
+  .ds-reviews__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,91 @@
+:root {
+  /* Brand & Neon Accent (Windy City Collectors Palette) */
+  --color-primary: #ff008c;
+  --color-primary-hover: #ff2da0;
+  --color-primary-active: #d40074;
+  --color-primary-subtle: rgba(255, 0, 140, 0.14);
+  --color-primary-glow: rgba(255, 0, 140, 0.38);
+
+  --color-accent: #f462d4;
+  --color-accent-bright: #ff66c4;
+  --color-accent-hover: #f98be2;
+  --color-accent-lavender: #f7a6ea;
+  --color-accent-plum: #9b329b;
+  --color-accent-gold: #f59e0b;
+
+  /* Semantic Statuses */
+  --color-success: #10b981;
+  --color-success-subtle: rgba(16, 185, 129, 0.16);
+  --color-warning: #f59e0b;
+  --color-warning-subtle: rgba(245, 158, 11, 0.16);
+  --color-danger: #ef4444;
+  --color-danger-subtle: rgba(239, 68, 68, 0.16);
+
+  /* Deep Violet & Midnight Neutrals */
+  --color-violet-950: #1b0330;
+  --color-violet-900: #24043d;
+  --color-violet-850: #2d074b;
+  --color-violet-800: #360c57;
+  --color-violet-750: #3f1064;
+  --color-violet-700: #4c1775;
+  --color-violet-600: #5c2a75;
+  --color-violet-500: #7a3e99;
+  --color-violet-400: #a66cc4;
+  --color-violet-300: #c99ce0;
+  --color-violet-200: #e2cbe9;
+  --color-violet-100: #fde8fb;
+  --color-violet-50: #fff5fe;
+  --color-neutral-0: #ffffff;
+
+  /* Semantic Surfaces */
+  --color-bg-page: var(--color-violet-900);
+  --color-bg-midnight: var(--color-violet-950);
+  --color-bg-card: var(--color-violet-800);
+  --color-bg-card-hover: var(--color-violet-750);
+  --color-bg-subtle: var(--color-violet-850);
+  --color-bg-elevated: var(--color-violet-700);
+  --color-bg-light-section: #f7a6ea;
+  --color-bg-light-section-end: #e87ce0;
+  --color-bg-light-card: var(--color-violet-100);
+  --color-bg-light-card-glass: rgba(255, 245, 254, 0.86);
+  --color-bg-header: rgba(36, 4, 61, 0.88);
+  --color-bg-overlay: rgba(18, 2, 32, 0.78);
+
+  /* Gradients */
+  --gradient-hero: radial-gradient(circle at 50% 24%, rgba(255, 0, 140, 0.18) 0%, rgba(54, 12, 87, 0.25) 45%, var(--color-violet-900) 78%);
+  --gradient-showcase: linear-gradient(180deg, rgba(60, 14, 96, 0.92) 0%, rgba(212, 108, 206, 0.86) 100%);
+  --gradient-boxset: linear-gradient(180deg, #340954 0%, #7d2587 48%, #f58ee6 100%);
+  --gradient-atmosphere: linear-gradient(180deg, #f9b5ee 0%, #ee89e3 65%, #e472d9 100%);
+  --gradient-review-card: linear-gradient(180deg, rgba(80, 26, 120, 0.85) 0%, rgba(122, 54, 168, 0.72) 100%);
+  --gradient-cta: linear-gradient(135deg, #ff008c 0%, #ff2ca1 100%);
+  --gradient-avatar-1: linear-gradient(135deg, #ff70c8 0%, #ffb6e6 100%);
+  --gradient-avatar-2: linear-gradient(135deg, #ff8ad4 0%, #e06dff 100%);
+  --gradient-avatar-3: linear-gradient(135deg, #ff2aa0 0%, #a53dff 100%);
+  --gradient-track-row: linear-gradient(90deg, rgba(160, 24, 96, 0.65) 0%, rgba(190, 28, 114, 0.72) 100%);
+  --gradient-track-row-active: linear-gradient(90deg, #ff70bf 0%, #ff82ca 100%);
+  --gradient-cover-scrim: linear-gradient(180deg, rgba(24, 3, 44, 0.56) 0%, rgba(24, 3, 44, 0.08) 42%, rgba(24, 3, 44, 0.72) 100%);
+  --gradient-cover-spine: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.25));
+  --color-surface-glass: rgba(255, 255, 255, 0.05);
+  --color-surface-glass-hover: rgba(255, 255, 255, 0.1);
+  --color-surface-dark-pill: rgba(27, 3, 48, 0.78);
+  --color-surface-dark-btn: rgba(45, 7, 75, 0.72);
+  --color-surface-light-rule: rgba(255, 255, 255, 0.24);
+  --color-border-strong-light: rgba(255, 255, 255, 0.55);
+  --color-spinner-track: rgba(255, 255, 255, 0.35);
+  --color-surface-accent-tint: rgba(244, 152, 234, 0.14);
+
+  /* Borders */
+  --color-border: rgba(244, 152, 234, 0.2);
+  --color-border-hover: rgba(244, 152, 234, 0.42);
+  --color-border-accent: rgba(255, 0, 140, 0.7);
+  --color-border-light: rgba(92, 42, 117, 0.18);
+
+  /* Typography Colors */
+  --color-text-primary: var(--color-neutral-0);
+  --color-text-secondary: var(--color-violet-200);
+  --color-text-muted: var(--color-violet-300);
+  --color-text-accent: var(--color-accent-bright);
+  --color-text-dark: #280643;
+  --color-text-dark-secondary: #5c2a75;
+  --color-text-inverse: var(--color-neutral-0);
+}

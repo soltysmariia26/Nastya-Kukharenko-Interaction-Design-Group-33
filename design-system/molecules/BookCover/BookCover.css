@@ -1,0 +1,96 @@
+.ds-book-cover {
+  position: relative;
+  display: inline-flex;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-book);
+  border: var(--border-width-sm) solid var(--color-border);
+  background-color: var(--color-bg-card);
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.ds-book-cover--sm {
+  width: 112px;
+}
+
+.ds-book-cover--md {
+  width: 152px;
+}
+
+.ds-book-cover--lg {
+  width: 176px;
+}
+
+.ds-book-cover--tilt-left {
+  transform: perspective(700px) rotateY(10deg) rotateZ(-3deg) translateY(6px);
+}
+
+.ds-book-cover--tilt-center {
+  transform: perspective(700px) translateY(-6px);
+  z-index: 2;
+}
+
+.ds-book-cover--tilt-right {
+  transform: perspective(700px) rotateY(-10deg) rotateZ(3deg) translateY(6px);
+}
+
+.ds-book-cover__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-book-cover__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-cover-scrim);
+  pointer-events: none;
+}
+
+.ds-book-cover__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--space-2);
+  background: var(--gradient-cover-spine);
+  pointer-events: none;
+}
+
+.ds-book-cover__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ds-book-cover__title {
+  font-family: var(--font-script);
+  font-size: var(--text-xl);
+  line-height: 1.05;
+  color: var(--color-neutral-0);
+  text-shadow: var(--shadow-text-cover);
+}
+
+.ds-book-cover--lg .ds-book-cover__title {
+  font-size: var(--text-2xl);
+}
+
+.ds-book-cover__author {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-neutral-0);
+  text-shadow: var(--shadow-text-cover);
+}

@@ -1,0 +1,25 @@
+.ds-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-icon--sm {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.ds-icon--md {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.ds-icon--lg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.ds-icon--filled {
+  fill: currentColor;
+}
